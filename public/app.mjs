@@ -121,17 +121,26 @@ f.id.oninput=()=>{
  if(editing){show();f.id.value=key}
  changed()
 }
+function showDetail(r){
+ const box=$('recordDetail')
+ if(!r){box.hidden=true;box.replaceChildren();return}
+ const modes={cost:'ကုန်ကျငွေ + 23,000 ကျပ်',direct:'ဖောက်သည်ဈေး အတိအကျ',pdf:'PDF • ထောင်ပြည့်အပေါ်ယူ + 20,000'}
+ const rows=[['Application ID',r.id],['Brand / Model',fullModel(r.brand,r.model)],['IMEI',r.imei||'—'],['မူရင်းငွေ',money(r.price)+' ကျပ်'],['တောင်းတဲ့ဈေး (ဖောက်သည်ဈေး)',privateNumber(r.model)?'Model ပြင်ပါ':money(customerPrice(r.price,r.mode))+' ကျပ်'],['ဈေးတွက်နည်း',modes[r.mode]||r.mode],['Status',r.paid?'Paid':'Unpaid']]
+ box.replaceChildren(el('h3','မှတ်တမ်း အသေးစိတ်'),...rows.map(([k,v])=>{const d=el('div','','detail-row');d.append(el('span',k),el('strong',v));return d}))
+ box.hidden=false
+}
 function list(){
  $('rows').replaceChildren()
  for(const r of records){
  if(![r.id,r.imei,r.model,r.brand].join(' ').toLowerCase().includes($('filter').value.toLowerCase()))continue
  const tr=el('tr',''),cell=el('td',''),btn=el('button',r.id)
- btn.onclick=async()=>{if(!await finish())return;show(records.find(x=>x.id===r.id));message('');form.scrollIntoView({block:'center'})}
+ btn.onclick=async()=>{if(!await finish())return;const rec=records.find(x=>x.id===r.id);show(rec);showDetail(rec);message('');$('recordDetail').scrollIntoView({block:'center',behavior:'smooth'})}
+ tr.className='clickable';tr.onclick=()=>btn.onclick()
  cell.append(btn);tr.append(cell,el('td',fullModel(r.brand,r.model)),el('td',r.imei),el('td',money(r.price)),el('td',privateNumber(r.model)?'Model ပြင်ပါ':money(customerPrice(r.price,r.mode))),el('td',r.paid?'Paid':'Unpaid'))
  $('rows').append(tr)
  }
 }
-$('filter').oninput=list
+$('filter').oninput=()=>{list();const q=$('filter').value.trim().toUpperCase();showDetail(records.find(r=>r.id===q)||null)}
 async function refresh(){
  records=await api('records',{})
  list()
