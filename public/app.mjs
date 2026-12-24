@@ -17,13 +17,9 @@ function el(tag,text,cls=''){
  const node=document.createElement(tag);node.textContent=text;node.className=cls;return node
 }
 function render(){
- const q=$('query').value.trim().toLowerCase().split(/\s+/),brand=$('brand').value
+ const q=$('query').value.trim().toLowerCase().split(/\s+/),brand=''
  const searching=!!$('query').value.trim()
  let rows=[...prices,...(searching?estimates:[])].filter(r=>(!brand||r.brand===brand)&&q.every(s=>(r.brand+' '+r.model).toLowerCase().includes(s)))
- const sort=$('sort').value
- if(sort==='low')rows=[...rows].sort((a,b)=>a.price-b.price)
- if(sort==='high')rows=[...rows].sort((a,b)=>b.price-a.price)
- if(sort==='name')rows=[...rows].sort((a,b)=>a.model.localeCompare(b.model))
  $('count').textContent=rows.length?rows.length+' ခု':''
  $('clearSearch').hidden=!$('query').value
  const fragment=document.createDocumentFragment()
@@ -44,9 +40,8 @@ function render(){
 }
 $('search').onsubmit=e=>{e.preventDefault();render();$('listTitle').scrollIntoView({behavior:'smooth',block:'nearest'})}
 let frame
-$('sort').onchange=()=>render()
 $('clearSearch').onclick=()=>{$('query').value='';render();$('query').focus()}
-$('query').oninput=$('brand').onchange=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
+$('query').oninput=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
 async function load(){
  const key='ceir-public-prices-v1'
  try{
@@ -62,14 +57,6 @@ async function load(){
   if(!saved)return
   prices=saved.prices
  }
- const selected=$('brand').value
- $('brand').length=1
- for(const b of new Set([...prices,...estimates].map(r=>r.brand).sort()))$('brand').add(new Option(b,b))
- $('brand').value=selected
- const brands=[...new Set([...prices,...estimates].map(r=>r.brand).sort())]
- $('statModels').textContent=(prices.length+estimates.length)||'—'
- $('statBrands').textContent=brands.length||'—'
- const all=[...prices,...estimates];$('statLowest').textContent=all.length?money(Math.min(...all.map(r=>r.price)))+' ကျပ်':'—'
  render()
 }
 window.addEventListener('focus',()=>{if(!$('home').hidden)load().catch(console.error)})
