@@ -1,4 +1,5 @@
 import {quickRoutes} from './quick.mjs'
+import {estimatePrices} from './estimates.mjs'
 import {customerPrice,fullModel,privateNumber} from './public/pricing.mjs'
 import {createServer} from 'node:http'
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
@@ -22,11 +23,21 @@ function publicPrices(){
  const latest=new Map()
  for(const r of db.prepare('SELECT brand,model,price,mode FROM records ORDER BY date DESC,rowid DESC').all()){
  const model=fullModel(r.brand,r.model), key=model.toLowerCase()
- if(!latest.has(key)&&!privateNumber(model))latest.set(key,{brand:model.split(' ')[0],model,price:customerPrice(r.price,r.mode)})
+ if(!latest.has(key)&&!privateNumber(model))latest.set(key,{brand:model.split(' ')[0],model,price:customerPrice(r.price,r.mode),confirmed:true})
  }
  return [...latest.values()]
 }
 const quick=quickRoutes(db,password,publicPrices)
+const modelKey=m=>m.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const BRANDS={oppo:'OPPO',vivo:'vivo',iphone:'iPhone',iqoo:'iQOO',oneplus:'OnePlus',samsung:'Samsung',redmi:'Redmi',xiaomi:'Xiaomi',tecno:'Tecno',infinix:'Infinix',honor:'Honor',huawei:'Huawei',google:'Google',realme:'Realme',itel:'Itel'}
+async function allPrices(){
+ const confirmed=publicPrices()
+ const seen=new Set(confirmed.map(r=>modelKey(r.model)))
+ const estimates=(await estimatePrices())
+  .map(r=>{const model=fullModel(r.brand,r.model);return{brand:BRANDS[r.brand.toLowerCase()]||model.split(' ')[0],model,price:r.amount,confirmed:false}})
+  .filter(r=>!seen.has(modelKey(r.model))&&!privateNumber(r.model))
+ return [...confirmed,...estimates]
+}
 const sessions=new Map()
 const find=id=>db.prepare('SELECT * FROM records WHERE id=?').get(id)
 const put=db.prepare('INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?,?,?)')
@@ -59,7 +70,7 @@ createServer(async(req,res)=>{
  const bytes=readFileSync(file)
  res.setHeader('Content-Type',types[file.split('.').pop()]);return res.end(bytes)
  }
- if(path==='/prices')return send(publicPrices())
+ if(path==='/prices')return send(await allPrices())
  return send('Not found',404)
  }
  if(req.method!=='POST'||req.headers['content-type']!=='application/json')return send('Invalid request',400)

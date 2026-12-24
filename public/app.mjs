@@ -34,7 +34,9 @@ function render(){
 
  const mi=/^(xiaomi|redmi)$/i.test(r.brand)
  cell.append(el('span',mi?'mi':r.brand[0].toUpperCase(),mi?'badge mi':'badge'),name)
- tr.append(cell,el('td',money(r.price)+' ကျပ်'))
+ const priceCell=el('td','')
+  priceCell.append(el('div',money(r.price)+' ကျပ်'),el('span',r.confirmed?'အတည်ပြု':'ခန့်မှန်း','tag '+(r.confirmed?'ok':'est')))
+  tr.append(cell,priceCell)
  fragment.append(tr)
  }
  $('prices').replaceChildren(fragment)
