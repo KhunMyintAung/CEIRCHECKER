@@ -65,6 +65,7 @@ async function load(){
  try{
   ;[prices,estimates]=await Promise.all([api('prices'),api('estimates').catch(()=>api('estimates').catch(()=>[]))])
   loaded=true
+  $('modelList').replaceChildren(...[...prices,...estimates].map(r=>{const o=document.createElement('option');o.value=r.model;return o}))
   $('offline').hidden=true
   try{localStorage.setItem(key,JSON.stringify({prices,at:Date.now()}))}catch{}
  }catch{
@@ -77,6 +78,7 @@ async function load(){
  }
  render()
 }
+load().catch(console.error)
 window.addEventListener('focus',()=>{if(!$('home').hidden)load().catch(console.error)})
 function message(text,error=false){$('msg').textContent=text;$('msg').className=error?'error':''}
 function amount(){

@@ -14,7 +14,7 @@ test('CEIR is default, exact model wins over variants',()=>{
  assert.match(ask('Redmi Note 15','အခွန် ဘယ်လောက်လဲ'),/မရှိသေး/)
  assert.match(ask('Redmi Note 13 LCD','အခွန်ရော'),/143,000/)
  assert.match(ask('redmi ntoe 14'),/146,000/)
- assert.match(ask('Note 13'),/ဆက်စပ်/)
+ assert.match(ask('Note 13'),/Redmi Note 13.*143,000/)
 })
 test('AI normalization cannot change the model number, variant or customer price',()=>{
  const fallback={text:'not found'}
