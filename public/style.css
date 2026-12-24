@@ -264,3 +264,5 @@ table.excel .tag{font-size:10.5px;padding:2px 7px;white-space:nowrap}
 .powered-line strong{color:#087853}
 @media(max-width:680px){.exact-price{font-size:36px}.exact-model{font-size:18px}}
 .hero .exact-card{margin:4px 0 16px;background:#ffffffd9}
+table.excel tr.clickable{cursor:pointer}
+table.excel tr.clickable:active{background:#d9efe3}

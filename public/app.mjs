@@ -35,6 +35,8 @@ function render(){
   const tagCell=el('td','')
   tagCell.append(el('span',r.confirmed?'တိကျ • Verified':'ခန့်မှန်း • Not Verified','tag '+(r.confirmed?'ok':'est')))
   tr.append(el('td',String(++rowNo),'num'),cell,priceCell,tagCell)
+  tr.className='clickable';tr.title=r.model
+  tr.onclick=()=>{$('query').value=r.model;render();window.scrollTo({top:0,behavior:'smooth'})}
  fragment.append(tr)
  }
  $('prices').replaceChildren(fragment)
