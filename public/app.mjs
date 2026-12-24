@@ -20,12 +20,10 @@ function render(){
  const q=$('query').value.trim().toLowerCase().split(/\s+/),brand=''
  const searching=!!$('query').value.trim()
  let rows=[...prices,...(searching?estimates:[])].filter(r=>(!brand||r.brand===brand)&&q.every(s=>(r.brand+' '+r.model).toLowerCase().includes(s)))
- $('count').textContent=rows.length?rows.length+' ခု':''
  $('clearSearch').hidden=!$('query').value
  const fragment=document.createDocumentFragment()
  $('empty').hidden=!!rows.length
  $('empty').textContent=searching?'မော်ဒယ် မတွေ့ပါ။':''
- $('listTitle').textContent=q[0]||brand?'ရှာဖွေမှုရလဒ်':'အခွန်ဈေးနှုန်းစာရင်း'
  let rowNo=0
  for(const r of rows){
  const tr=el('tr',''),cell=el('td',''),name=el('div',r.model)
@@ -55,7 +53,6 @@ function render(){
    el('span',exact.confirmed?'တိကျ • Verified':'ခန့်မှန်းသာဖြစ်သည် • Not Verified','tag '+(exact.confirmed?'ok':'est')))
  }else{card.hidden=true;card.replaceChildren()}
 }
-$('search').onsubmit=e=>{e.preventDefault();render();$('listTitle').scrollIntoView({behavior:'smooth',block:'nearest'})}
 let frame
 $('clearSearch').onclick=()=>{$('query').value='';render();$('query').focus()}
 let searchTimer
@@ -78,7 +75,6 @@ async function load(){
  render()
 }
 window.addEventListener('focus',()=>{if(!$('home').hidden)load().catch(console.error)})
-load().catch(e=>$('listTitle').textContent=e.message)
 function message(text,error=false){$('msg').textContent=text;$('msg').className=error?'error':''}
 function amount(){
  const value=digits(f.price.value).trim().replace(/\s*(ks|ကျပ်)$/i,'')
