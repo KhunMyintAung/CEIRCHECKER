@@ -224,3 +224,6 @@ let savedTheme;try{savedTheme=localStorage.getItem('ceir-theme')}catch{}
 applyTheme(savedTheme?savedTheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
 themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme!=='dark')
 
+
+// Ad banner shows only occasionally (about 1 in 4 visits) to keep the page clean.
+try{if(Math.random()<0.25)$('adBanner').hidden=false}catch{}
