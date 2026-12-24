@@ -26,7 +26,6 @@ function render(){
  if(sort==='name')rows=[...rows].sort((a,b)=>a.model.localeCompare(b.model))
  $('count').textContent=rows.length?rows.length+' ခု':''
  $('clearSearch').hidden=!$('query').value
- document.querySelectorAll('#brandChips button').forEach(c=>c.classList.toggle('on',c.dataset.brand===brand))
  const fragment=document.createDocumentFragment()
  $('empty').hidden=!!rows.length
  $('empty').textContent=searching||brand?'မော်ဒယ် မတွေ့ပါ။':'မော်ဒယ်အမည် ရိုက်ပြီး ရှာဖွေပါ။ အတည်ပြုဈေးများ ဒီမှာ ပေါ်ပါမယ်။'
@@ -71,12 +70,6 @@ async function load(){
  $('statModels').textContent=(prices.length+estimates.length)||'—'
  $('statBrands').textContent=brands.length||'—'
  const all=[...prices,...estimates];$('statLowest').textContent=all.length?money(Math.min(...all.map(r=>r.price)))+' ကျပ်':'—'
- const chips=$('brandChips');chips.replaceChildren()
- for(const b of ['',...brands]){
-  const c=el('button',b||'အားလုံး');c.dataset.brand=b
-  c.onclick=()=>{$('brand').value=b;render()}
-  chips.append(c)
- }
  render()
 }
 window.addEventListener('focus',()=>{if(!$('home').hidden)load().catch(console.error)})
