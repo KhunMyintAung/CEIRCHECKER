@@ -1,6 +1,5 @@
 import {quickRoutes} from './quick.mjs'
 import {estimatePrices} from './estimates.mjs'
-import {parseMultipart,submitToZest} from './submit.mjs'
 import {customerPrice,fullModel,privateNumber} from './public/pricing.mjs'
 import {createServer} from 'node:http'
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
@@ -28,24 +27,21 @@ function publicPrices(){
  }
  return [...latest.values()]
 }
-const quick=quickRoutes(db,password,publicPrices)
+const quick=quickRoutes(db,password,publicPrices,estimateList)
 const modelKey=m=>m.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const BRANDS={oppo:'OPPO',vivo:'vivo',iphone:'iPhone',iqoo:'iQOO',oneplus:'OnePlus',samsung:'Samsung',redmi:'Redmi',xiaomi:'Xiaomi',tecno:'Tecno',infinix:'Infinix',honor:'Honor',huawei:'Huawei',google:'Google',realme:'Realme',itel:'Itel'}
-async function allPrices(){
- const confirmed=publicPrices()
- const seen=new Set(confirmed.map(r=>modelKey(r.model)))
- const estimates=(await estimatePrices())
-  .map(r=>{const model=fullModel(r.brand,r.model);return{brand:BRANDS[r.brand.toLowerCase()]||model.split(' ')[0],model,price:r.amount,confirmed:false}})
+async function estimateList(){
+ const seen=new Set(publicPrices().map(r=>modelKey(r.model)))
+ return (await estimatePrices())
+  .map(r=>{const model=fullModel(r.brand,r.model);return{brand:BRANDS[r.brand.toLowerCase()]||model.split(' ')[0],model,price:Math.ceil((r.amount+30000)/1000)*1000,confirmed:false}})
   .filter(r=>!seen.has(modelKey(r.model))&&!privateNumber(r.model))
- return [...confirmed,...estimates]
 }
 const sessions=new Map()
-const submitAttempts=new Map()
 const find=id=>db.prepare('SELECT * FROM records WHERE id=?').get(id)
 const put=db.prepare('INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?,?,?)')
 const port=Number(process.env.PORT||3031)
 const domain='ceir.maharshwe.shop'
-const files={'/tax-chat.mjs':'public/tax-chat.mjs','/ask.mjs':'public/ask.mjs','/ask.css':'public/ask.css','/sw.js':'public/sw.js','/manifest.webmanifest':'public/manifest.webmanifest','/install.mjs':'public/install.mjs','/mahar-shwe.png':'public/mahar-shwe.png','/mahar-shwe-logo.png':'public/mahar-shwe-logo.png','/pricing.mjs':'public/pricing.mjs','/':'public/index.html','/app.mjs':'public/app.mjs','/report.mjs':'public/report.mjs','/style.css':'public/style.css','/phone.svg':'public/phone.svg'}
+const files={'/tax-chat.mjs':'public/tax-chat.mjs','/ask.mjs':'public/ask.mjs','/ask.css':'public/ask.css','/sw.js':'public/sw.js','/manifest.webmanifest':'public/manifest.webmanifest','/install.mjs':'public/install.mjs','/mahar-shwe.png':'public/mahar-shwe.png','/mahar-shwe-logo.png':'public/mahar-shwe-logo.png','/mahar-mark.png':'public/mahar-mark.png','/pricing.mjs':'public/pricing.mjs','/':'public/index.html','/app.mjs':'public/app.mjs','/report.mjs':'public/report.mjs','/style.css':'public/style.css','/phone.svg':'public/phone.svg'}
 for(const n of [180,192,512])files['/icon-'+n+'.png']='public/icon-'+n+'.png'
 const types={js:'text/javascript',webmanifest:'application/manifest+json',png:'image/png',html:'text/html',css:'text/css',mjs:'text/javascript',svg:'image/svg+xml',woff2:'font/woff2',pfb:'application/octet-stream'}
 let attempts=[]
@@ -72,26 +68,9 @@ createServer(async(req,res)=>{
  const bytes=readFileSync(file)
  res.setHeader('Content-Type',types[file.split('.').pop()]);return res.end(bytes)
  }
- if(path==='/prices')return send(await allPrices())
+ if(path==='/prices')return send(publicPrices())
+ if(path==='/estimates')return send(await estimateList())
  return send('Not found',404)
- }
- if(req.method==='POST'&&path==='/submit-estimate'){
-  const ip=remote?req.headers['cf-connecting-ip']:req.socket.remoteAddress
-  const now=Date.now(),recent=(submitAttempts.get(ip)||[]).filter(x=>now-x<3600000)
-  if(recent.length>=5)return send('တစ်နာရီအတွင်း တင်သွင်းမှု များနေပါသည်။ နောက်မှ ထပ်စမ်းပါ။',429)
-  const chunks=[];let size=0
-  for await(const chunk of req){size+=chunk.length;if(size>21*1024*1024)return send('Screenshot ဖိုင် 20 MB ထက် မကျော်ရပါ။',413);chunks.push(chunk)}
-  const{fields,files}=parseMultipart(Buffer.concat(chunks),req.headers['content-type']||'')
-  const brand=(fields.brand||'').trim(),model=(fields.model||'').trim()
-  const totalTax=Number(String(fields.totalTax||'').replace(/[^0-9]/g,''))
-  const image=files.image
-  if(!brand||brand.length>50||!model||model.length>100||!Number.isSafeInteger(totalTax)||totalTax<=0||!image?.data?.length)
-   return send('Brand၊ Model၊ စုစုပေါင်းအခွန်နှင့် CEIR screenshot အားလုံး လိုအပ်ပါသည်။',400)
-  if(!['image/jpeg','image/png','image/webp'].includes(image.type))
-   return send('JPG၊ PNG သို့မဟုတ် WEBP screenshot ကိုသာ ရွေးပါ။',400)
-  recent.push(now);submitAttempts.set(ip,recent)
-  try{await submitToZest({brand,model,totalTax,image});return send(true)}
-  catch(e){return send(e.message||'တင်သွင်းမှု မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။',502)}
  }
  if(req.method!=='POST'||req.headers['content-type']!=='application/json')return send('Invalid request',400)
  let body=''

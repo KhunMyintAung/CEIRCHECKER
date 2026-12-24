@@ -105,7 +105,7 @@ export async function lookup(config,q,call=callPOS,question=''){
  const intro=single?.available===true?query+' ရှိပါတယ်။'+(single.price&&single.currency==='MMK'?' ရောင်းဈေး '+single.price.toLocaleString('en-US')+' ကျပ်ပါ။':''):query+' အတွက် တွေ့ရှိတဲ့ပစ္စည်းတွေပါ။'
  return {text:intro+(more||filtered.length>8?' ပိုတိကျဖို့ မော်ဒယ်အပြည့်အစုံနဲ့ ထပ်မေးနိုင်ပါတယ်။':''),items:filtered.slice(0,8)}
 }
-export function quickRoutes(db,password,publicPrices){
+export function quickRoutes(db,password,publicPrices,estimateList=async()=>[]){
  const store=settingsStore(db,password)
  const counts=new Map()
  let minute=0,globalCount=0,active=0
@@ -122,7 +122,7 @@ export function quickRoutes(db,password,publicPrices){
     if((counts.get(client)||0)>=10||globalCount>=45||active>=6)return send('ခဏနားပြီး ပြန်မေးပေးပါ။',429)
     if(messages.some(m=>/mcp_|sk-or-/i.test(m)||privateNumber(m)))return send('API Key နဲ့ IMEI မထည့်ပါနဲ့။ Model နဲ့ ပစ္စည်းနာမည်ပဲ ပို့ပေးပါ။',400)
     counts.set(client,(counts.get(client)||0)+1)
-    const prices=publicPrices()
+    const prices=[...publicPrices(),...await estimateList().catch(()=>[])]
     const answer=taxAnswer(messages,prices)
     if(answer?.exact)return send(answer)
     config=store.get()

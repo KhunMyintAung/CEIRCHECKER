@@ -3,7 +3,7 @@ import {parseReport} from './report.mjs'
 const $=id=>document.getElementById(id)
 const form=$('record'), f=form.elements, modal=$('login').closest('dialog')
 const money=n=>n.toLocaleString('en-US')
-let prices=[],records=[],editing=''
+let prices=[],estimates=[],records=[],editing=''
 async function api(path,data){
  const res=await fetch('/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:path==='save'}:{})
  const value=await res.json()
@@ -18,7 +18,8 @@ function el(tag,text,cls=''){
 }
 function render(){
  const q=$('query').value.trim().toLowerCase().split(/\s+/),brand=$('brand').value
- let rows=prices.filter(r=>(!brand||r.brand===brand)&&q.every(s=>(r.brand+' '+r.model).toLowerCase().includes(s)))
+ const searching=!!$('query').value.trim()
+ let rows=[...prices,...(searching?estimates:[])].filter(r=>(!brand||r.brand===brand)&&q.every(s=>(r.brand+' '+r.model).toLowerCase().includes(s)))
  const sort=$('sort').value
  if(sort==='low')rows=[...rows].sort((a,b)=>a.price-b.price)
  if(sort==='high')rows=[...rows].sort((a,b)=>b.price-a.price)
@@ -28,6 +29,7 @@ function render(){
  document.querySelectorAll('#brandChips button').forEach(c=>c.classList.toggle('on',c.dataset.brand===brand))
  const fragment=document.createDocumentFragment()
  $('empty').hidden=!!rows.length
+ $('empty').textContent=searching||brand?'မော်ဒယ် မတွေ့ပါ။':'မော်ဒယ်အမည် ရိုက်ပြီး ရှာဖွေပါ။ အတည်ပြုဈေးများ ဒီမှာ ပေါ်ပါမယ်။'
  $('listTitle').textContent=q[0]||brand?'ရှာဖွေမှုရလဒ်':'အခွန်ဈေးနှုန်းစာရင်း'
  for(const r of rows){
  const tr=el('tr',''),cell=el('td',''),name=el('div',r.model)
@@ -35,7 +37,7 @@ function render(){
  const mi=/^(xiaomi|redmi)$/i.test(r.brand)
  cell.append(el('span',mi?'mi':r.brand[0].toUpperCase(),mi?'badge mi':'badge'),name)
  const priceCell=el('td','')
-  priceCell.append(el('div',money(r.price)+' ကျပ်'),el('span',r.confirmed?'အတည်ပြု':'ခန့်မှန်း','tag '+(r.confirmed?'ok':'est')))
+  priceCell.append(el('div',money(r.price)+' ကျပ်'),el('span',r.confirmed?'တိကျ • Verified':'ခန့်မှန်း • Not Verified','tag '+(r.confirmed?'ok':'est')))
   tr.append(cell,priceCell)
  fragment.append(tr)
  }
@@ -50,6 +52,7 @@ async function load(){
  const key='ceir-public-prices-v1'
  try{
   prices=await api('prices')
+  estimates=await api('estimates').catch(()=>[])
   $('offline').hidden=true
   try{localStorage.setItem(key,JSON.stringify({prices,at:Date.now()}))}catch{}
  }catch{
@@ -62,12 +65,12 @@ async function load(){
  }
  const selected=$('brand').value
  $('brand').length=1
- for(const b of new Set(prices.map(r=>r.brand).sort()))$('brand').add(new Option(b,b))
+ for(const b of new Set([...prices,...estimates].map(r=>r.brand).sort()))$('brand').add(new Option(b,b))
  $('brand').value=selected
- const brands=[...new Set(prices.map(r=>r.brand).sort())]
- $('statModels').textContent=prices.length||'—'
+ const brands=[...new Set([...prices,...estimates].map(r=>r.brand).sort())]
+ $('statModels').textContent=(prices.length+estimates.length)||'—'
  $('statBrands').textContent=brands.length||'—'
- $('statLowest').textContent=prices.length?money(Math.min(...prices.map(r=>r.price)))+' ကျပ်':'—'
+ const all=[...prices,...estimates];$('statLowest').textContent=all.length?money(Math.min(...all.map(r=>r.price)))+' ကျပ်':'—'
  const chips=$('brandChips');chips.replaceChildren()
  for(const b of ['',...brands]){
   const c=el('button',b||'အားလုံး');c.dataset.brand=b
@@ -227,15 +230,3 @@ let savedTheme;try{savedTheme=localStorage.getItem('ceir-theme')}catch{}
 applyTheme(savedTheme?savedTheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
 themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme!=='dark')
 
-$('submitEstimate').onsubmit=async e=>{
- e.preventDefault()
- const form=e.target,msg=$('submitMsg'),btn=form.querySelector('button')
- msg.textContent='တင်သွင်းနေပါသည်…';msg.className='';btn.disabled=true
- try{
-  const res=await fetch('/submit-estimate',{method:'POST',body:new FormData(form)})
-  const value=await res.json().catch(()=>null)
-  if(!res.ok)throw Error(value||'တင်သွင်းမှု မအောင်မြင်ပါ။')
-  form.reset();msg.textContent='တင်သွင်းပြီးပါပြီ။ စစ်ဆေးအတည်ပြုပြီးပါက ခန့်မှန်းစာရင်းထဲ ပေါ်လာပါမယ်။';msg.className='ok'
- }catch(err){msg.textContent=err.message;msg.className='error'}
- btn.disabled=false
-}

@@ -30,7 +30,7 @@ function closeSpelling(a,b){
  }
  return prev[b.length]<=(a.length>=8?2:1)
 }
-const price=r=>r.price.toLocaleString('en-US')+' ကျပ်'
+const price=r=>r.price.toLocaleString('en-US')+' ကျပ်'+(r.confirmed===false?' (ခန့်မှန်း — Not Verified)':' (တိကျ — Verified)')
 export function taxAnswer(messages,prices){
  const last=messages.at(-1)
  if(!tax.test(last)){

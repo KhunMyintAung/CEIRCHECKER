@@ -2,15 +2,15 @@
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="CEIR Checker"><meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="/ask.css"><script type="module" src="/ask.mjs"></script><script type="module" src="/install.mjs"></script>
-<meta name="theme-color" content="#0b3d2e"><link rel="icon" href="/mahar-shwe-logo.png"><title>CEIR Checker</title><link rel="stylesheet" href="/style.css">
-<header><nav><a href="/" class="logo"><img src="/mahar-shwe-logo.png" width="52" height="52" alt="">CEIR <span>Checker</span></a><button id="theme" aria-label="Dark mode"><img src="/icons/moon.svg" alt=""></button><button id="install" aria-label="Install CEIR Checker"><img src="/icons/download.svg" alt=""><span>Install</span></button><button id="admin"><img src="/icons/shield-user.svg">Admin</button></nav></header>
+<meta name="theme-color" content="#0b3d2e"><link rel="icon" href="/mahar-mark.png"><title>CEIR Checker</title><link rel="stylesheet" href="/style.css">
+<header><nav><a href="/" class="logo"><img src="/mahar-mark.png" width="52" height="52" alt="">CEIR <span>Checker</span></a><button id="theme" aria-label="Dark mode"><img src="/icons/moon.svg" alt=""></button><button id="install" aria-label="Install CEIR Checker"><img src="/icons/download.svg" alt=""><span>Install</span></button><button id="admin"><img src="/icons/shield-user.svg">Admin</button></nav></header>
 <main id="home">
 <p id="offline" role="status" hidden></p><section class="hero">
 <div class="eyebrow"><i></i> CEIR TAX CHECK</div>
 <h1>ဖုန်းအခွန်ဈေးနှုန်း <em>စစ်ဆေးရန်</em></h1>
 <p>ဖုန်းအမျိုးအစား သို့မဟုတ် မော်ဒယ်အမည်ဖြင့် ရှာဖွေပါ။</p>
 <form id="search"><img src="/icons/search.svg"><input type="search" id="query" aria-label="Model" enterkeyhint="search" placeholder="Redmi Note 14"><button type="button" id="clearSearch" aria-label="ရှင်းရန်" hidden>×</button><button class="primary">ရှာဖွေရန်</button></form>
-<img class="art brand-art" src="/mahar-shwe-logo.png" alt="Mahar Shwe">
+<img class="art brand-art" src="/mahar-mark.png" alt="Mahar POS">
 </section>
 <div class="stats" aria-label="အကျဉ်းချုပ်">
 <div class="stat"><strong id="statModels">—</strong><span>မော်ဒယ်စုစုပေါင်း</span></div>
@@ -21,12 +21,12 @@
 <div class="bar"><h2><b><img src="/icons/list-filter.svg"></b><span id="listTitle">အခွန်ဈေးနှုန်းစာရင်း</span></h2>
 <div class="tools"><span id="count" role="status"></span><select id="sort" aria-label="စီရန်"><option value="">ပုံမှန်</option><option value="low">ဈေးနည်း → များ</option><option value="high">ဈေးများ → နည်း</option><option value="name">အမည်အလိုက်</option></select><select id="brand" aria-label="Brand"><option value="">Brand အားလုံး</option></select></div></div>
 <div class="panel"><table><thead><tr><th>ဖုန်းမော်ဒယ်</th><th>ကျသင့်ငွေ (ကျပ်)</th></tr></thead><tbody id="prices"></tbody></table><div id="empty" hidden>မော်ဒယ် မတွေ့ပါ။</div></div>
-<p class="note"><img src="/icons/info.svg">“အတည်ပြု” ဈေးသည် Admin ကိုယ်တိုင်ထည့်ထားသော မှတ်တမ်းဖြစ်ပါသည်။ “ခန့်မှန်း” ဈေးသည် Zest Mobile Shop ၏ CEIR ရည်ညွှန်းစာရင်းမှ ယူထားခြင်းဖြစ်ပြီး အမှန်တကယ် ဆောင်ရမည့် အခွန်နှင့် ကွာခြားနိုင်ပါသည်။</p>
-<section class="panel submit-panel"><h2>မော်ဒယ်အသစ် တင်သွင်းရန်</h2><p class="note">စာရင်းထဲ မရှိသေးတဲ့ မော်ဒယ်ကို CEIR Screenshot နဲ့အတူ တင်သွင်းနိုင်ပါတယ်။ စစ်ဆေးအတည်ပြုပြီးပါက “ခန့်မှန်း” စာရင်းထဲ ပေါ်လာပါမယ်။</p><form id="submitEstimate"><input name="brand" required maxlength="50" placeholder="Brand (ဥပမာ Redmi)"><input name="model" required maxlength="100" placeholder="Model (ဥပမာ Redmi K90)"><input name="totalTax" required inputmode="numeric" placeholder="CEIR စုစုပေါင်းအခွန် (ကျပ်)"><label class="file-label">CEIR Screenshot ရွေးရန်<input type="file" name="image" required accept="image/jpeg,image/png,image/webp"></label><button class="primary">တင်သွင်းရန်</button><p id="submitMsg" role="status"></p></form></section>
-<footer><img src="/mahar-shwe-logo.png" width="30" height="30" alt=""><div><strong>CEIR Checker</strong><span>ဖုန်းအခွန်ဈေးနှုန်း စစ်ဆေးရန်</span></div><a href="https://ceir.gov.mm" target="_blank" rel="noopener">ceir.gov.mm ↗</a></footer>
+<p class="note"><img src="/icons/info.svg">အစိမ်းရောင် “တိကျ • Verified” ဈေးသည် ဆိုင်က Admin ကိုယ်တိုင်ထည့်ထားသော တိကျဈေးဖြစ်ပါသည်။ ကိုယ့် Server မှာ မရှိတဲ့ မော်ဒယ်ကိုသာ ရှာဖွေတဲ့အခါ ပြင်ပရည်ညွှန်းဈေး + 30,000 ကျပ် ကိန်းပြည့်ဖြင့် “ခန့်မှန်း” အဖြစ် ပြပါသည်။ အမှန်တကယ် ဆောင်ရမည့် အခွန်နှင့် ကွာခြားနိုင်ပါသည်။</p>
+<footer><img src="/mahar-mark.png" width="30" height="30" alt=""><div><strong>CEIR Checker</strong><span>ဖုန်းအခွန်ဈေးနှုန်း စစ်ဆေးရန်</span></div><a class="powered" href="https://app.maharpos.shop" target="_blank" rel="noopener"><img src="/mahar-mark.png" alt="">Powered by <strong>Mahar POS</strong></a><a href="https://ceir.gov.mm" target="_blank" rel="noopener">ceir.gov.mm ↗</a></footer>
+<a class="ad-banner" href="https://app.maharpos.shop" target="_blank" rel="noopener"><img src="/mahar-mark.png" alt="Mahar POS"><span class="ad-text"><strong>Mahar POS</strong><small>ဖုန်းဆိုင်၊ Mini Mart များအတွက် ဆိုင်စီမံခန့်ခွဲမှု POS စနစ် — အရောင်း၊ စတော့၊ ပြင်ဆင်မှု အကုန်တစ်နေရာတည်း</small></span><span class="ad-cta">အခမဲ့ စမ်းသုံးရန်</span></a>
 <button id="quick" class="primary"><img src="/icons/messages-square.svg" alt="">Ask QUICK</button>
 <dialog id="conversation" aria-label="Ask QUICK">
-<div class="qtop"><img width="38" height="38" src="/mahar-shwe-logo.png" alt=""><div><strong>Ask QUICK</strong><small>CEIR Checker</small></div><button id="qclose" aria-label="ပိတ်ရန်">×</button></div>
+<div class="qtop"><img width="38" height="38" src="/mahar-mark.png" alt=""><div><strong>Ask QUICK</strong><small>CEIR Checker</small></div><button id="qclose" aria-label="ပိတ်ရန်">×</button></div>
 <div id="thread" role="log" aria-live="polite"></div>
 <div id="chips"><button>Redmi Note 13 အခွန်ဘယ်လောက်လဲ</button><button>Redmi Note 14</button><button id="partOption">မှန် / အပိုပစ္စည်း</button></div>
 <form id="question"><input id="words" autocomplete="off" required maxlength="200" enterkeyhint="send" placeholder="ဥပမာ Redmi Note 13" aria-label="မေးခွန်း"><button class="primary" aria-label="ပို့ရန်"><img src="/icons/send.svg" alt=""></button></form>
