@@ -42,6 +42,9 @@ function render(){
  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
  const exact=searching?rows.find(r=>norm(r.model)===norm($('query').value)||norm(r.brand+' '+r.model)===norm($('query').value)):null
  const card=$('exactCard')
+ document.querySelector('.hero h1').hidden=!!exact
+ document.querySelector('.hero>p').hidden=!!exact
+ document.querySelector('.hero .eyebrow').hidden=!!exact
  if(exact){
   card.hidden=false
   card.className='exact-card '+(exact.confirmed?'verified':'estimate')
@@ -55,7 +58,8 @@ function render(){
 $('search').onsubmit=e=>{e.preventDefault();render();$('listTitle').scrollIntoView({behavior:'smooth',block:'nearest'})}
 let frame
 $('clearSearch').onclick=()=>{$('query').value='';render();$('query').focus()}
-$('query').oninput=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
+let searchTimer
+$('query').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)},120)}
 async function load(){
  const key='ceir-public-prices-v1'
  try{
