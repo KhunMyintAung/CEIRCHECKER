@@ -249,3 +249,17 @@ table.excel .tag{font-size:10.5px;padding:2px 7px;white-space:nowrap}
 .powered-line .powered strong{color:#087853}
 #empty{padding:14px;text-align:center;color:var(--mut);font-size:14px}
 .powered-line img{height:34px;background:#fff;border-radius:8px;padding:2px 4px}
+
+/* Exact-match big price card */
+.exact-card{margin:18px 0 4px;padding:22px;border-radius:20px;text-align:center;background:#fff;border:2px solid #dfe7e2;box-shadow:0 14px 30px #0b3d2e14;animation:pop .35s ease}
+.exact-card.verified{border-color:#0d8053;background:linear-gradient(180deg,#f2fbf6,#fff)}
+.exact-card.estimate{border-color:#e11d48;background:linear-gradient(180deg,#fff5f6,#fff)}
+.exact-model{font-size:20px;font-weight:800;color:#17352a}
+.exact-price{font-size:44px;font-weight:900;line-height:1.25;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.exact-card.verified .exact-price{color:#0d8053}
+.exact-card.estimate .exact-price{color:#e11d48}
+.exact-label{font-size:15px;color:#687c8a;margin-bottom:10px}
+.exact-card .tag{font-size:12px;padding:4px 12px}
+.powered-line{justify-content:center;color:var(--mut);font-size:12px;gap:5px}
+.powered-line strong{color:#087853}
+@media(max-width:680px){.exact-price{font-size:36px}.exact-model{font-size:18px}}

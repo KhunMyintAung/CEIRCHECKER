@@ -39,6 +39,18 @@ function render(){
  fragment.append(tr)
  }
  $('prices').replaceChildren(fragment)
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+ const exact=searching?rows.find(r=>norm(r.model)===norm($('query').value)||norm(r.brand+' '+r.model)===norm($('query').value)):null
+ const card=$('exactCard')
+ if(exact){
+  card.hidden=false
+  card.className='exact-card '+(exact.confirmed?'verified':'estimate')
+  card.replaceChildren(
+   el('div',exact.model,'exact-model'),
+   el('div',money(exact.price)+' ကျပ်','exact-price'),
+   el('div','ကျသင့်ပါမယ်','exact-label'),
+   el('span',exact.confirmed?'တိကျ • Verified':'ခန့်မှန်းသာဖြစ်သည် • Not Verified','tag '+(exact.confirmed?'ok':'est')))
+ }else{card.hidden=true;card.replaceChildren()}
 }
 $('search').onsubmit=e=>{e.preventDefault();render();$('listTitle').scrollIntoView({behavior:'smooth',block:'nearest'})}
 let frame
