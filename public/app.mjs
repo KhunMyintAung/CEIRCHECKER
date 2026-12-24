@@ -3,7 +3,7 @@ import {parseReport} from './report.mjs'
 const $=id=>document.getElementById(id)
 const form=$('record'), f=form.elements, modal=$('login').closest('dialog')
 const money=n=>n.toLocaleString('en-US')
-let prices=[],estimates=[],records=[],editing=''
+let prices=[],estimates=[],records=[],editing='',loaded=false
 async function api(path,data){
  const res=await fetch('/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:path==='save'}:{})
  const value=await res.json()
@@ -19,11 +19,12 @@ function el(tag,text,cls=''){
 function render(){
  const q=$('query').value.trim().toLowerCase().split(/\s+/),brand=''
  const searching=!!$('query').value.trim()
- let rows=[...prices,...(searching?estimates:[])].filter(r=>(!brand||r.brand===brand)&&q.every(s=>(r.brand+' '+r.model).toLowerCase().includes(s)))
+ const compact=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+ let rows=[...prices,...(searching?estimates:[])].filter(r=>q.every(s=>(r.brand+' '+r.model).toLowerCase().includes(s))||compact(r.brand+r.model).includes(compact($('query').value)))
  $('clearSearch').hidden=!$('query').value
  const fragment=document.createDocumentFragment()
  $('empty').hidden=!!rows.length
- $('empty').textContent=searching?'မော်ဒယ် မတွေ့ပါ။':''
+ $('empty').textContent=!loaded?'ရှာဖွေနေပါသည်…':searching?'မော်ဒယ် မတွေ့ပါ။':''
  let rowNo=0
  for(const r of rows){
  const tr=el('tr',''),cell=el('td',''),name=el('div',r.model)
@@ -60,8 +61,8 @@ $('query').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{ca
 async function load(){
  const key='ceir-public-prices-v1'
  try{
-  prices=await api('prices')
-  estimates=await api('estimates').catch(()=>[])
+  ;[prices,estimates]=await Promise.all([api('prices'),api('estimates').catch(()=>api('estimates').catch(()=>[]))])
+  loaded=true
   $('offline').hidden=true
   try{localStorage.setItem(key,JSON.stringify({prices,at:Date.now()}))}catch{}
  }catch{
