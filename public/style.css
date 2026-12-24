@@ -94,3 +94,55 @@ button:active{opacity:.8}
 @media(max-width:380px){.logo span{display:none}#admin img{display:none}.logo{font-size:18px}.badge{display:none}#brand{font-size:12px}h2{font-size:14px}}
 @media(max-width:340px){#search img{display:none}.logo{font-size:16px}#install{width:40px}}
 
+
+/* UI v2 — stats, chips, sort, footer, dark mode */
+:root{--bg:#faf8f2;--card:#fff;--ink:#0b3d2e;--mut:#506674;--line:#e4e2d8;--soft:#e3f4ec}
+html[data-theme=dark]{--bg:#0a1512;--card:#12211b;--ink:#e6f4ec;--mut:#9db8ab;--line:#22382f;--soft:#173128}
+html[data-theme=dark] body{background:var(--bg);color:var(--ink)}
+html[data-theme=dark] header{background:#0e1d17;border-color:var(--line)}
+html[data-theme=dark] button,html[data-theme=dark] input,html[data-theme=dark] select{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .panel,html[data-theme=dark] dialog{background:var(--card);border-color:var(--line)}
+html[data-theme=dark] th{background:#16281f;color:#a9c4b5}
+html[data-theme=dark] td{border-color:#1d3228}
+html[data-theme=dark] p,html[data-theme=dark] .note{color:var(--mut)}
+html[data-theme=dark] .hero{background:linear-gradient(112deg,#10362a,#0d4433 58%,#0a5c40)}
+html[data-theme=dark] h1{color:#eafff3}html[data-theme=dark] .hero p{color:#b9d8c8}
+html[data-theme=dark] #search{background:#0e1d17}
+html[data-theme=dark] #install{background:#173128;color:#8fe3bd;border-color:#24503d}
+html[data-theme=dark] #rows tr{background:var(--card);border-color:var(--line)}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.hero{box-shadow:0 18px 40px #0b3d2e14}
+#search{transition:box-shadow .2s}#search:focus-within{box-shadow:0 10px 26px #036d6026}
+#clearSearch{border:0;background:transparent;font-size:22px;line-height:1;padding:4px 8px;color:#7a8b84;min-height:36px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-18px 0 22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:0 3px 10px #14304308}
+.stat strong{display:block;font-size:24px;color:#0d8053;line-height:1.4}
+.stat span{font-size:13px;color:var(--mut)}
+#brandChips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+#brandChips button{border-radius:999px;padding:7px 16px;min-height:38px}
+#brandChips button.on{background:#0b3d2e;color:#fff;border-color:#0b3d2e}
+.tools{display:flex;align-items:center;gap:10px}
+#count{font-size:13px;color:var(--mut);white-space:nowrap}
+#prices tr{transition:background .15s}#prices tr:hover{background:#f2faf6}
+html[data-theme=dark] #prices tr:hover{background:#16281f}
+footer{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:22px 4px 8px;margin-bottom:18px}
+footer div{display:flex;flex-direction:column;line-height:1.5}
+footer span{font-size:12px;color:var(--mut)}
+footer a{margin-left:auto;color:#0d8053;font-weight:700;text-decoration:none}
+#theme{width:44px;padding:0}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero,.stats,#brandChips,.panel{animation:rise .45s ease both}
+.stats{animation-delay:.06s}#brandChips{animation-delay:.1s}
+@media(max-width:680px){
+ .stats{gap:8px;margin-top:-8px}.stat{padding:11px 12px}.stat strong{font-size:16px}.stat span{font-size:11px}
+ .tools{gap:6px}#count{display:none}#sort{max-width:32%}
+ #brandChips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+ #brandChips button{white-space:nowrap}
+}
+#theme{margin-left:auto}#install{margin-left:0}
+@media(max-width:680px){
+ #home .bar{flex-wrap:wrap;gap:10px}
+ #home .bar h2{flex:1 1 100%}
+ .tools{flex:1 1 100%}
+ .tools select{flex:1;min-width:0}
+}

@@ -18,7 +18,14 @@ function el(tag,text,cls=''){
 }
 function render(){
  const q=$('query').value.trim().toLowerCase().split(/\s+/),brand=$('brand').value
- const rows=prices.filter(r=>(!brand||r.brand===brand)&&q.every(s=>(r.brand+' '+r.model).toLowerCase().includes(s)))
+ let rows=prices.filter(r=>(!brand||r.brand===brand)&&q.every(s=>(r.brand+' '+r.model).toLowerCase().includes(s)))
+ const sort=$('sort').value
+ if(sort==='low')rows=[...rows].sort((a,b)=>a.price-b.price)
+ if(sort==='high')rows=[...rows].sort((a,b)=>b.price-a.price)
+ if(sort==='name')rows=[...rows].sort((a,b)=>a.model.localeCompare(b.model))
+ $('count').textContent=rows.length?rows.length+' ခု':''
+ $('clearSearch').hidden=!$('query').value
+ document.querySelectorAll('#brandChips button').forEach(c=>c.classList.toggle('on',c.dataset.brand===brand))
  const fragment=document.createDocumentFragment()
  $('empty').hidden=!!rows.length
  $('listTitle').textContent=q[0]||brand?'ရှာဖွေမှုရလဒ်':'အခွန်ဈေးနှုန်းစာရင်း'
@@ -34,6 +41,8 @@ function render(){
 }
 $('search').onsubmit=e=>{e.preventDefault();render();$('listTitle').scrollIntoView({behavior:'smooth',block:'nearest'})}
 let frame
+$('sort').onchange=()=>render()
+$('clearSearch').onclick=()=>{$('query').value='';render();$('query').focus()}
 $('query').oninput=$('brand').onchange=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
 async function load(){
  const key='ceir-public-prices-v1'
@@ -53,6 +62,16 @@ async function load(){
  $('brand').length=1
  for(const b of new Set(prices.map(r=>r.brand).sort()))$('brand').add(new Option(b,b))
  $('brand').value=selected
+ const brands=[...new Set(prices.map(r=>r.brand).sort())]
+ $('statModels').textContent=prices.length||'—'
+ $('statBrands').textContent=brands.length||'—'
+ $('statLowest').textContent=prices.length?money(Math.min(...prices.map(r=>r.price)))+' ကျပ်':'—'
+ const chips=$('brandChips');chips.replaceChildren()
+ for(const b of ['',...brands]){
+  const c=el('button',b||'အားလုံး');c.dataset.brand=b
+  c.onclick=()=>{$('brand').value=b;render()}
+  chips.append(c)
+ }
  render()
 }
 window.addEventListener('focus',()=>{if(!$('home').hidden)load().catch(console.error)})
@@ -195,3 +214,13 @@ $('pdf').onchange=async e=>{
  finally{form.inert=false;$('rows').inert=false;$('upload').disabled=false;if(task)await task.destroy()}
 }
 
+
+const themeBtn=$('theme')
+function applyTheme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light'
+ themeBtn.querySelector('img').src=dark?'/icons/sun.svg':'/icons/moon.svg'
+ try{localStorage.setItem('ceir-theme',dark?'dark':'light')}catch{}
+}
+let savedTheme;try{savedTheme=localStorage.getItem('ceir-theme')}catch{}
+applyTheme(savedTheme?savedTheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
+themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme!=='dark')
