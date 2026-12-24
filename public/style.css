@@ -146,3 +146,40 @@ footer a{margin-left:auto;color:#0d8053;font-weight:700;text-decoration:none}
  .tools{flex:1 1 100%}
  .tools select{flex:1;min-width:0}
 }
+
+/* Smooth motion */
+html{scroll-behavior:smooth}
+body,header,.panel,.stat,.hero,th,td,button,input,select{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+button{transition:background-color .2s ease,border-color .2s ease,transform .15s ease,box-shadow .2s ease}
+button:hover{transform:translateY(-1px)}button:active{transform:translateY(0) scale(.98)}
+#brandChips button{transition:all .2s ease}
+#prices tr{animation:rise .35s ease both}
+#prices tr:nth-child(2){animation-delay:.03s}#prices tr:nth-child(3){animation-delay:.06s}
+#prices tr:nth-child(4){animation-delay:.09s}#prices tr:nth-child(5){animation-delay:.12s}
+#prices tr:nth-child(n+6){animation-delay:.15s}
+dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.logo img,footer img{border-radius:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* CEIR Checker branding — Mahar Shwe picture only, smooth motion */
+.logo img{width:auto;height:46px;object-fit:contain;background:#fff;border-radius:10px;padding:2px 4px}
+footer img{width:auto;height:38px;object-fit:contain;background:#fff;border-radius:9px;padding:2px 4px}
+.qtop img{width:auto;height:40px;object-fit:contain;background:#fff;border-radius:9px;padding:2px 4px}
+.brand-art{width:29%;height:auto;right:4%;top:50%;transform:translateY(-50%);background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 16px 34px #0b3d2e26;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(-52%)}50%{transform:translateY(-48%)}}
+.hero h1,.hero p,#search{max-width:66%}
+#brandChips{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.panel,.stat{transition:transform .25s ease,box-shadow .25s ease}
+.stat:hover{transform:translateY(-2px);box-shadow:0 10px 24px #14304314}
+:focus-visible{outline:3px solid #12905f66;outline-offset:2px}
+*{-webkit-tap-highlight-color:transparent}
+@media(max-width:680px){
+ .logo img{height:38px}
+ .brand-art{width:96px;right:14px;top:64px;padding:8px 9px;border-radius:14px;animation:none;transform:none}
+ .hero h1,.hero p{max-width:calc(100% - 112px)}
+ #search{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.brand-art{animation:none}}
+.brand-art{width:min(22%,230px)}
+@media(max-width:680px){.brand-art{width:96px}}

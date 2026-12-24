@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Mahar Shwe CEIR",
-  "short_name": "MS CEIR",
+  "name": "CEIR Checker",
+  "short_name": "CEIR Checker",
   "lang": "my",
   "description": "ဖုန်းအခွန်ဈေးနှုန်း စစ်ဆေးရန်",
   "display": "standalone",

@@ -1,16 +1,16 @@
 <!doctype html><html lang="my"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png">
-<meta name="apple-mobile-web-app-title" content="MS CEIR"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CEIR Checker"><meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="/ask.css"><script type="module" src="/ask.mjs"></script><script type="module" src="/install.mjs"></script>
-<meta name="theme-color" content="#0b3d2e"><link rel="icon" href="/mahar-shwe.png"><title>Mahar Shwe • CEIR</title><link rel="stylesheet" href="/style.css">
-<header><nav><a href="/" class="logo"><img src="/mahar-shwe.png" width="52" height="52" alt="">Mahar Shwe <span>CEIR</span></a><button id="theme" aria-label="Dark mode"><img src="/icons/moon.svg" alt=""></button><button id="install" aria-label="Install Mahar Shwe CEIR"><img src="/icons/download.svg" alt=""><span>Install</span></button><button id="admin"><img src="/icons/shield-user.svg">Admin</button></nav></header>
+<meta name="theme-color" content="#0b3d2e"><link rel="icon" href="/mahar-shwe-logo.png"><title>CEIR Checker</title><link rel="stylesheet" href="/style.css">
+<header><nav><a href="/" class="logo"><img src="/mahar-shwe-logo.png" width="52" height="52" alt="">CEIR <span>Checker</span></a><button id="theme" aria-label="Dark mode"><img src="/icons/moon.svg" alt=""></button><button id="install" aria-label="Install CEIR Checker"><img src="/icons/download.svg" alt=""><span>Install</span></button><button id="admin"><img src="/icons/shield-user.svg">Admin</button></nav></header>
 <main id="home">
 <p id="offline" role="status" hidden></p><section class="hero">
 <div class="eyebrow"><i></i> CEIR TAX CHECK</div>
 <h1>ဖုန်းအခွန်ဈေးနှုန်း <em>စစ်ဆေးရန်</em></h1>
 <p>ဖုန်းအမျိုးအစား သို့မဟုတ် မော်ဒယ်အမည်ဖြင့် ရှာဖွေပါ။</p>
 <form id="search"><img src="/icons/search.svg"><input type="search" id="query" aria-label="Model" enterkeyhint="search" placeholder="Redmi Note 14"><button type="button" id="clearSearch" aria-label="ရှင်းရန်" hidden>×</button><button class="primary">ရှာဖွေရန်</button></form>
-<img class="art" src="/phone.svg" alt="">
+<img class="art brand-art" src="/mahar-shwe-logo.png" alt="Mahar Shwe">
 </section>
 <div class="stats" aria-label="အကျဉ်းချုပ်">
 <div class="stat"><strong id="statModels">—</strong><span>မော်ဒယ်စုစုပေါင်း</span></div>
@@ -22,10 +22,10 @@
 <div class="tools"><span id="count" role="status"></span><select id="sort" aria-label="စီရန်"><option value="">ပုံမှန်</option><option value="low">ဈေးနည်း → များ</option><option value="high">ဈေးများ → နည်း</option><option value="name">အမည်အလိုက်</option></select><select id="brand" aria-label="Brand"><option value="">Brand အားလုံး</option></select></div></div>
 <div class="panel"><table><thead><tr><th>ဖုန်းမော်ဒယ်</th><th>ကျသင့်ငွေ (ကျပ်)</th></tr></thead><tbody id="prices"></tbody></table><div id="empty" hidden>မော်ဒယ် မတွေ့ပါ။</div></div>
 <p class="note"><img src="/icons/info.svg">ဖော်ပြထားသော ဈေးနှုန်းများသည် ယခင်မှတ်တမ်းများအရ ဖြစ်ပြီး အမှန်တကယ် ဆောင်ရမည့် အခွန်နှင့် ကွာခြားနိုင်ပါသည်။</p>
-<footer><img src="/mahar-shwe.png" width="30" height="30" alt=""><div><strong>Mahar Shwe • CEIR</strong><span>ဖုန်းအခွန်ဈေးနှုန်း စစ်ဆေးရန်</span></div><a href="https://ceir.gov.mm" target="_blank" rel="noopener">ceir.gov.mm ↗</a></footer>
+<footer><img src="/mahar-shwe-logo.png" width="30" height="30" alt=""><div><strong>CEIR Checker</strong><span>ဖုန်းအခွန်ဈေးနှုန်း စစ်ဆေးရန်</span></div><a href="https://ceir.gov.mm" target="_blank" rel="noopener">ceir.gov.mm ↗</a></footer>
 <button id="quick" class="primary"><img src="/icons/messages-square.svg" alt="">Ask QUICK</button>
 <dialog id="conversation" aria-label="Ask QUICK">
-<div class="qtop"><img width="38" height="38" src="/mahar-shwe.png" alt=""><div><strong>Ask QUICK</strong><small>Mahar Shwe • CEIR</small></div><button id="qclose" aria-label="ပိတ်ရန်">×</button></div>
+<div class="qtop"><img width="38" height="38" src="/mahar-shwe-logo.png" alt=""><div><strong>Ask QUICK</strong><small>CEIR Checker</small></div><button id="qclose" aria-label="ပိတ်ရန်">×</button></div>
 <div id="thread" role="log" aria-live="polite"></div>
 <div id="chips"><button>Redmi Note 13 အခွန်ဘယ်လောက်လဲ</button><button>Redmi Note 14</button><button id="partOption">မှန် / အပိုပစ္စည်း</button></div>
 <form id="question"><input id="words" autocomplete="off" required maxlength="200" enterkeyhint="send" placeholder="ဥပမာ Redmi Note 13" aria-label="မေးခွန်း"><button class="primary" aria-label="ပို့ရန်"><img src="/icons/send.svg" alt=""></button></form>
@@ -33,7 +33,7 @@
 </dialog>
 </main>
 <dialog><form id="login"><h2>Admin Login</h2><input type="password" name="password" required placeholder="စကားဝှက်" autocomplete="current-password"><p class="error"></p><div class="bar"><button type="button" id="cancel">ပိတ်ရန်</button><button class="primary">ဝင်ရန်</button></div></form></dialog>
-<dialog id="guide"><form method="dialog"><h2>Mahar Shwe CEIR</h2><p><strong>Android • Chrome</strong><br>⋮ ကိုနှိပ်ပြီး Add to Home screen → Install ကို ရွေးပါ။</p><p><strong>iPhone • Safari</strong><br>Share → Add to Home Screen ကိုရွေးပြီး Open as Web App ကိုဖွင့်ကာ Add နှိပ်ပါ။</p><button class="primary">ပိတ်ရန်</button></form></dialog>
+<dialog id="guide"><form method="dialog"><h2>CEIR Checker</h2><p><strong>Android • Chrome</strong><br>⋮ ကိုနှိပ်ပြီး Add to Home screen → Install ကို ရွေးပါ။</p><p><strong>iPhone • Safari</strong><br>Share → Add to Home Screen ကိုရွေးပြီး Open as Web App ကိုဖွင့်ကာ Add နှိပ်ပါ။</p><button class="primary">ပိတ်ရန်</button></form></dialog>
 <main id="desk" hidden>
 <details id="quickSetup" class="panel">
 <summary>Ask QUICK • CEIR AI နဲ့ အပိုပစ္စည်း</summary>

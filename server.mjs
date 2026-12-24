@@ -32,7 +32,7 @@ const find=id=>db.prepare('SELECT * FROM records WHERE id=?').get(id)
 const put=db.prepare('INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?,?,?)')
 const port=Number(process.env.PORT||3031)
 const domain='ceir.maharshwe.shop'
-const files={'/tax-chat.mjs':'public/tax-chat.mjs','/ask.mjs':'public/ask.mjs','/ask.css':'public/ask.css','/sw.js':'public/sw.js','/manifest.webmanifest':'public/manifest.webmanifest','/install.mjs':'public/install.mjs','/mahar-shwe.png':'public/mahar-shwe.png','/pricing.mjs':'public/pricing.mjs','/':'public/index.html','/app.mjs':'public/app.mjs','/report.mjs':'public/report.mjs','/style.css':'public/style.css','/phone.svg':'public/phone.svg'}
+const files={'/tax-chat.mjs':'public/tax-chat.mjs','/ask.mjs':'public/ask.mjs','/ask.css':'public/ask.css','/sw.js':'public/sw.js','/manifest.webmanifest':'public/manifest.webmanifest','/install.mjs':'public/install.mjs','/mahar-shwe.png':'public/mahar-shwe.png','/mahar-shwe-logo.png':'public/mahar-shwe-logo.png','/pricing.mjs':'public/pricing.mjs','/':'public/index.html','/app.mjs':'public/app.mjs','/report.mjs':'public/report.mjs','/style.css':'public/style.css','/phone.svg':'public/phone.svg'}
 for(const n of [180,192,512])files['/icon-'+n+'.png']='public/icon-'+n+'.png'
 const types={js:'text/javascript',webmanifest:'application/manifest+json',png:'image/png',html:'text/html',css:'text/css',mjs:'text/javascript',svg:'image/svg+xml',woff2:'font/woff2',pfb:'application/octet-stream'}
 let attempts=[]
