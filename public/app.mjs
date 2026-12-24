@@ -26,14 +26,16 @@ function render(){
  $('empty').hidden=!!rows.length
  $('empty').textContent=searching||brand?'မော်ဒယ် မတွေ့ပါ။':'မော်ဒယ်အမည် ရိုက်ပြီး ရှာဖွေပါ။ အတည်ပြုဈေးများ ဒီမှာ ပေါ်ပါမယ်။'
  $('listTitle').textContent=q[0]||brand?'ရှာဖွေမှုရလဒ်':'အခွန်ဈေးနှုန်းစာရင်း'
+ let rowNo=0
  for(const r of rows){
  const tr=el('tr',''),cell=el('td',''),name=el('div',r.model)
 
  const mi=/^(xiaomi|redmi)$/i.test(r.brand)
  cell.append(el('span',mi?'mi':r.brand[0].toUpperCase(),mi?'badge mi':'badge'),name)
- const priceCell=el('td','')
-  priceCell.append(el('div',money(r.price)+' ကျပ်'),el('span',r.confirmed?'တိကျ • Verified':'ခန့်မှန်း • Not Verified','tag '+(r.confirmed?'ok':'est')))
-  tr.append(cell,priceCell)
+ const priceCell=el('td',money(r.price),'price')
+  const tagCell=el('td','')
+  tagCell.append(el('span',r.confirmed?'တိကျ • Verified':'ခန့်မှန်း • Not Verified','tag '+(r.confirmed?'ok':'est')))
+  tr.append(el('td',String(++rowNo),'num'),cell,priceCell,tagCell)
  fragment.append(tr)
  }
  $('prices').replaceChildren(fragment)

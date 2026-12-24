@@ -221,3 +221,25 @@ footer a:last-child{margin-left:14px}
 .ad-text small{font-size:12.5px;color:#c9ecdb}
 .ad-cta{margin-left:auto;flex:none;background:#f59e0b;color:#1c1206;font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:999px;white-space:nowrap}
 @media(max-width:680px){.ad-banner{gap:10px;padding:12px 14px}.ad-banner img{width:42px;height:42px}.ad-text strong{font-size:16px}.ad-text small{font-size:11.5px}.ad-cta{padding:8px 12px;font-size:12.5px}}
+
+/* Excel-like compact price table */
+.panel{padding:0;overflow:hidden}
+table.excel{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+table.excel th{background:#0b3d2e;color:#eafff3;font-size:12.5px;font-weight:700;padding:8px 10px;border:1px solid #0b3d2e;text-align:left;white-space:nowrap}
+table.excel td{padding:6px 10px;border:1px solid #dfe7e2;font-size:14px;font-weight:600;line-height:1.35;vertical-align:middle}
+table.excel tbody tr:nth-child(even){background:#f4f8f5}
+table.excel tbody tr:hover{background:#e7f4ec}
+table.excel td.num,table.excel th.num{width:38px;text-align:center;color:#7a8a80;font-size:12px;font-weight:600}
+table.excel td:first-child{display:table-cell}
+table.excel td:nth-child(2){display:flex;align-items:center;gap:8px;border-left:0}
+table.excel .badge{width:24px;height:24px;border-radius:6px;font-size:12px}
+table.excel td.price{text-align:right;font-size:15px;font-weight:800;color:#0d8053;white-space:nowrap}
+table.excel th:nth-child(3){text-align:right}
+table.excel .tag{font-size:10.5px;padding:2px 7px;white-space:nowrap}
+@media(max-width:680px){
+ table.excel td{padding:5px 7px;font-size:13px}
+ table.excel td.price{font-size:14px}
+ table.excel .badge{display:none}
+ table.excel td.num,table.excel th.num{width:28px}
+ table.excel .tag{font-size:9.5px;padding:1px 5px}
+}
