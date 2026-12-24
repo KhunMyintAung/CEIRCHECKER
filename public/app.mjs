@@ -144,6 +144,15 @@ $('filter').oninput=()=>{list();const q=$('filter').value.trim().toUpperCase();s
 async function refresh(){
  records=await api('records',{})
  list()
+ try{
+  const v=await api('visits',{})
+  $('visitSummary').textContent=`စုစုပေါင်း ${v.total} ကြိမ် · လူ ${v.unique} ယောက် · ဒီနေ့ ${v.today} ကြိမ် (လူ ${v.todayUnique} ယောက်) · `+Object.entries(v.devices).map(([k,n])=>k+' '+n).join(' · ')
+  $('visitRows').replaceChildren(...v.recent.map(r=>{
+   const tr=el('tr','')
+   tr.append(el('td',new Date(r.at).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})),el('td',r.ip),el('td',r.device),el('td',r.browser))
+   return tr
+  }))
+ }catch{}
 }
 async function openAdmin(){
  await refresh()

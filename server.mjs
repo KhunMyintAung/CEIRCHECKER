@@ -14,6 +14,10 @@ const password=process.env.ADMIN_PASSWORD||readFileSync(secret,'utf8').trim()
 if(!password)throw Error('Admin password required')
 const db=new DatabaseSync(process.env.TEST_DB||'private/records.sqlite')
 db.exec('CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY,brand TEXT,model TEXT,imei TEXT,price INTEGER,paid INTEGER,date TEXT)')
+db.exec('CREATE TABLE IF NOT EXISTS visits(at TEXT,ip TEXT,ua TEXT)')
+const logVisit=db.prepare('INSERT INTO visits VALUES(?,?,?)')
+function deviceOf(ua){return /Android/i.test(ua)?'Android':/iPhone|iPad/i.test(ua)?'iPhone/iPad':/Windows/i.test(ua)?'Windows':/Macintosh/i.test(ua)?'Mac':/bot|crawler|spider/i.test(ua)?'Bot':'Other'}
+function browserOf(ua){return /Edg\//.test(ua)?'Edge':/Firefox/.test(ua)?'Firefox':/Chrome/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'Other'}
 if(!db.prepare('PRAGMA table_info(records)').all().some(c=>c.name==='mode')){
  db.exec("ALTER TABLE records ADD COLUMN mode TEXT NOT NULL DEFAULT 'direct'")
  // The only paid record before this migration was the original CEIR import.
@@ -64,6 +68,7 @@ createServer(async(req,res)=>{
  if(/^\/(pdf|pdf\.worker)\.mjs$/.test(path))file='node_modules/pdfjs-dist/legacy/build'+path
  if(/^\/standard_fonts\/[\w-]+\.pfb$/.test(path))file='node_modules/pdfjs-dist'+path
  if(/^\/[47]00\.woff2$/.test(path))file='node_modules/@fontsource/noto-sans-myanmar/files/noto-sans-myanmar-myanmar-'+path.slice(1,4)+'-normal.woff2'
+ if(path==='/'&&file){try{logVisit.run(new Date().toISOString(),String(req.headers['cf-connecting-ip']||req.socket.remoteAddress||''),String(req.headers['user-agent']||'').slice(0,300))}catch{}}
  if(file&&typeof file==='string'){
  const bytes=readFileSync(file)
  res.setHeader('Content-Type',types[file.split('.').pop()]);return res.end(bytes)
@@ -93,6 +98,16 @@ createServer(async(req,res)=>{
  if(['/quick/status','/quick/categories','/quick/connect','/quick/disconnect'].includes(path))return quick(path,data,null,send)
  if(path==='/logout'){sessions.delete(token);return send(true)}
  if(path==='/records')return send(db.prepare('SELECT * FROM records ORDER BY rowid DESC').all())
+ if(path==='/visits'){
+  const all=db.prepare('SELECT at,ip,ua FROM visits ORDER BY rowid DESC').all()
+  const today=new Date(Date.now()+23400000).toISOString().slice(0,10)
+  const todayRows=all.filter(v=>new Date(new Date(v.at).getTime()+23400000).toISOString().slice(0,10)===today)
+  const uniq=rows=>new Set(rows.map(v=>v.ip+'|'+v.ua)).size
+  const devices={}
+  for(const v of all)devices[deviceOf(v.ua)]=(devices[deviceOf(v.ua)]||0)+1
+  return send({total:all.length,unique:uniq(all),today:todayRows.length,todayUnique:uniq(todayRows),devices,
+   recent:all.slice(0,50).map(v=>({at:v.at,ip:v.ip,device:deviceOf(v.ua),browser:browserOf(v.ua)}))})
+ }
  if(path==='/save'){
  const {id,imei='',price,paid}=data
  const mode=data.pdf?'pdf':data.mode
