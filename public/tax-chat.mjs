@@ -48,7 +48,7 @@ export function taxAnswer(messages,prices){
  if(!term||!/[a-z]/.test(term)||/\d{15}/.test(compact(term)))return {text:'CEIR အခွန်ဈေး စစ်ဖို့ ဖုန်းမော်ဒယ် ရေးပေးပါ။ ဥပမာ Redmi Note 13။'}
  const q=compact(term)
  const rows=prices.map(r=>({...r,key:compact(extract(r.model))})).filter(r=>r.key)
- const exact=rows.filter(r=>r.key===q||r.key.replace(/^xiaomi(?=redmi|poco)|^apple(?=iphone)/,'')===q.replace(/^xiaomi(?=redmi|poco)|^apple(?=iphone)/,''))
+ const exact=rows.filter(r=>r.key===q||r.key.replace(/^xiaomi(?=redmi|poco)|^apple(?=iphone)/,'')===q.replace(/^xiaomi(?=redmi|poco)|^apple(?=iphone)/,'')||(q.length>=5&&r.key.endsWith(q)&&r.key.length-q.length<=12))
  if(exact.length===1)return {exact:true,text:exact[0].model+' အတွက် CEIR အခွန်ဆောင်ဈေးက '+price(exact[0])+' ပါ။'}
  const candidates=rows.filter(r=>{
   const start=r.key.indexOf(q)

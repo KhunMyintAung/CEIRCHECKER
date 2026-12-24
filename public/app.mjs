@@ -41,7 +41,7 @@ function render(){
  }
  $('prices').replaceChildren(fragment)
  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
- const exact=searching?rows.find(r=>norm(r.model)===norm($('query').value)||norm(r.brand+' '+r.model)===norm($('query').value)):null
+ const exact=searching?rows.find(r=>{const m=norm(r.model),qq=norm($('query').value);return m===qq||norm(r.brand+' '+r.model)===qq||(qq.length>=5&&m.endsWith(qq)&&m.length-qq.length<=norm(r.brand).length)}):null
  const card=$('exactCard')
  document.querySelector('.hero h1').hidden=!!exact
  document.querySelector('.hero>p').hidden=!!exact
