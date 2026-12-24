@@ -23,9 +23,6 @@
 <form id="question"><input id="words" autocomplete="off" required maxlength="200" enterkeyhint="send" placeholder="ဥပမာ Redmi Note 13" aria-label="မေးခွန်း"><button class="primary" aria-label="ပို့ရန်"><img src="/icons/send.svg" alt=""></button></form>
 <div class="qfoot"><span>မော်ဒယ် မကိုက်ရင်နဲ့ အပိုပစ္စည်းမေးရင် OpenRouter AI က မေးခွန်းတွေကို ဖတ်ပါမယ်။</span><button id="resetChat">အသစ်</button></div>
 </dialog>
-<details class="panel visitor"><summary>Visitor Log</summary>
-<p id="visitSummary" role="status"></p>
-<div class="panel scroll"><table><thead><tr><th>အချိန်</th><th>IP</th><th>Device</th><th>Browser</th></tr></thead><tbody id="visitRows"></tbody></table></div></details>
 </main>
 <dialog><form id="login"><h2>Admin Login</h2><input type="password" name="password" required placeholder="စကားဝှက်" autocomplete="current-password"><p class="error"></p><div class="bar"><button type="button" id="cancel">ပိတ်ရန်</button><button class="primary">ဝင်ရန်</button></div></form></dialog>
 <dialog id="guide"><form method="dialog"><h2>CEIR Checker</h2><p><strong>Android • Chrome</strong><br>⋮ ကိုနှိပ်ပြီး Add to Home screen → Install ကို ရွေးပါ။</p><p><strong>iPhone • Safari</strong><br>Share → Add to Home Screen ကိုရွေးပြီး Open as Web App ကိုဖွင့်ကာ Add နှိပ်ပါ။</p><button class="primary">ပိတ်ရန်</button></form></dialog>
@@ -59,5 +56,8 @@
 <input type="search" id="filter" placeholder="Application ID / IMEI / Model ရှာရန်">
 <section id="recordDetail" class="panel detail" hidden></section>
 <div class="panel scroll"><table><thead><tr><th>Application ID</th><th>Model</th><th>IMEI</th><th>မူရင်းငွေ</th><th>ဖောက်သည်ဈေး</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details class="panel visitor"><summary>Visitor Log</summary>
+<p id="visitSummary" role="status"></p>
+<div class="panel scroll"><table><thead><tr><th>အချိန်</th><th>IP</th><th>Device</th><th>Browser</th></tr></thead><tbody id="visitRows"></tbody></table></div></details>
 </main><script type="module" src="/app.mjs"></script></html>
 
