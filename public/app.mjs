@@ -24,7 +24,7 @@ function render(){
  $('clearSearch').hidden=!$('query').value
  const fragment=document.createDocumentFragment()
  $('empty').hidden=!!rows.length
- $('empty').textContent=searching||brand?'မော်ဒယ် မတွေ့ပါ။':'မော်ဒယ်အမည် ရိုက်ပြီး ရှာဖွေပါ။ အတည်ပြုဈေးများ ဒီမှာ ပေါ်ပါမယ်။'
+ $('empty').textContent=searching?'မော်ဒယ် မတွေ့ပါ။':''
  $('listTitle').textContent=q[0]||brand?'ရှာဖွေမှုရလဒ်':'အခွန်ဈေးနှုန်းစာရင်း'
  let rowNo=0
  for(const r of rows){
