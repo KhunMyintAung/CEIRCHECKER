@@ -5,6 +5,7 @@ const BASE='https://zestmobileshop.com'
 const CACHE_FILE='private/estimates-cache.json'
 const TTL=60*60*1000
 let cache=null,pending=null
+try{cache=JSON.parse(readFileSync(CACHE_FILE,'utf8'))}catch{}
 
 export function parseReference(js){
  const rows=[]
@@ -52,10 +53,10 @@ async function refresh(){
  return rows
 }
 export async function estimatePrices(){
- if(cache&&Date.now()-cache.at<TTL)return cache.rows
- if(!pending)pending=refresh().catch(()=>{
-  if(cache)return cache.rows
-  try{cache=JSON.parse(readFileSync(CACHE_FILE,'utf8'));return cache.rows}catch{return []}
- }).finally(()=>pending=null)
+ if(cache?.rows?.length){
+  if(Date.now()-cache.at>=TTL&&!pending)pending=refresh().catch(()=>cache.rows).finally(()=>pending=null)
+  return cache.rows
+ }
+ if(!pending)pending=refresh().catch(()=>[]).finally(()=>pending=null)
  return pending
 }
