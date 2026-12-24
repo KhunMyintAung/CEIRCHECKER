@@ -226,3 +226,16 @@ function applyTheme(dark){
 let savedTheme;try{savedTheme=localStorage.getItem('ceir-theme')}catch{}
 applyTheme(savedTheme?savedTheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
 themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme!=='dark')
+
+$('submitEstimate').onsubmit=async e=>{
+ e.preventDefault()
+ const form=e.target,msg=$('submitMsg'),btn=form.querySelector('button')
+ msg.textContent='တင်သွင်းနေပါသည်…';msg.className='';btn.disabled=true
+ try{
+  const res=await fetch('/submit-estimate',{method:'POST',body:new FormData(form)})
+  const value=await res.json().catch(()=>null)
+  if(!res.ok)throw Error(value||'တင်သွင်းမှု မအောင်မြင်ပါ။')
+  form.reset();msg.textContent='တင်သွင်းပြီးပါပြီ။ စစ်ဆေးအတည်ပြုပြီးပါက ခန့်မှန်းစာရင်းထဲ ပေါ်လာပါမယ်။';msg.className='ok'
+ }catch(err){msg.textContent=err.message;msg.className='error'}
+ btn.disabled=false
+}

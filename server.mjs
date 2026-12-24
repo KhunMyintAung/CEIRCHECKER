@@ -1,5 +1,6 @@
 import {quickRoutes} from './quick.mjs'
 import {estimatePrices} from './estimates.mjs'
+import {parseMultipart,submitToZest} from './submit.mjs'
 import {customerPrice,fullModel,privateNumber} from './public/pricing.mjs'
 import {createServer} from 'node:http'
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
@@ -39,6 +40,7 @@ async function allPrices(){
  return [...confirmed,...estimates]
 }
 const sessions=new Map()
+const submitAttempts=new Map()
 const find=id=>db.prepare('SELECT * FROM records WHERE id=?').get(id)
 const put=db.prepare('INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?,?,?)')
 const port=Number(process.env.PORT||3031)
@@ -72,6 +74,24 @@ createServer(async(req,res)=>{
  }
  if(path==='/prices')return send(await allPrices())
  return send('Not found',404)
+ }
+ if(req.method==='POST'&&path==='/submit-estimate'){
+  const ip=remote?req.headers['cf-connecting-ip']:req.socket.remoteAddress
+  const now=Date.now(),recent=(submitAttempts.get(ip)||[]).filter(x=>now-x<3600000)
+  if(recent.length>=5)return send('တစ်နာရီအတွင်း တင်သွင်းမှု များနေပါသည်။ နောက်မှ ထပ်စမ်းပါ။',429)
+  const chunks=[];let size=0
+  for await(const chunk of req){size+=chunk.length;if(size>21*1024*1024)return send('Screenshot ဖိုင် 20 MB ထက် မကျော်ရပါ။',413);chunks.push(chunk)}
+  const{fields,files}=parseMultipart(Buffer.concat(chunks),req.headers['content-type']||'')
+  const brand=(fields.brand||'').trim(),model=(fields.model||'').trim()
+  const totalTax=Number(String(fields.totalTax||'').replace(/[^0-9]/g,''))
+  const image=files.image
+  if(!brand||brand.length>50||!model||model.length>100||!Number.isSafeInteger(totalTax)||totalTax<=0||!image?.data?.length)
+   return send('Brand၊ Model၊ စုစုပေါင်းအခွန်နှင့် CEIR screenshot အားလုံး လိုအပ်ပါသည်။',400)
+  if(!['image/jpeg','image/png','image/webp'].includes(image.type))
+   return send('JPG၊ PNG သို့မဟုတ် WEBP screenshot ကိုသာ ရွေးပါ။',400)
+  recent.push(now);submitAttempts.set(ip,recent)
+  try{await submitToZest({brand,model,totalTax,image});return send(true)}
+  catch(e){return send(e.message||'တင်သွင်းမှု မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။',502)}
  }
  if(req.method!=='POST'||req.headers['content-type']!=='application/json')return send('Invalid request',400)
  let body=''
