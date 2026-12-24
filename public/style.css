@@ -266,3 +266,4 @@ table.excel .tag{font-size:10.5px;padding:2px 7px;white-space:nowrap}
 .hero .exact-card{margin:4px 0 16px;background:#ffffffd9}
 table.excel tr.clickable{cursor:pointer}
 table.excel tr.clickable:active{background:#d9efe3}
+.exact-contact{display:block;margin-top:12px;font-size:13px;font-weight:700;color:#0d8053;text-decoration:underline;text-underline-offset:3px}

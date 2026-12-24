@@ -54,6 +54,12 @@ function render(){
    el('div',money(exact.price)+' ကျပ်','exact-price'),
    el('div','ကျသင့်ပါမယ်','exact-label'),
    el('span',exact.confirmed?'တိကျ • Verified':'ခန့်မှန်းသာဖြစ်သည် • Not Verified','tag '+(exact.confirmed?'ok':'est')))
+  if(!exact.confirmed){
+   const a=document.createElement('a')
+   a.href='https://t.me/Mylifemychoice68';a.target='_blank';a.rel='noopener';a.className='exact-contact'
+   a.textContent='အခွန်ဆောင်ပေးပါတယ် — Telegram ဆက်သွယ်ရန်'
+   card.append(a)
+  }
  }else{card.hidden=true;card.replaceChildren()}
 }
 let frame
