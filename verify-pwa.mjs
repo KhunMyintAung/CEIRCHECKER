@@ -1,0 +1,21 @@
+import {chromium} from 'playwright-core'
+const browser=await chromium.launchPersistentContext('',{channel:'msedge',headless:true,viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+try{
+ const p=await browser.newPage()
+ const session=await p.context().newCDPSession(p)
+ await session.send('Page.enable')
+ p.on('pageerror',e=>console.log(e.message))
+ p.on('requestfailed',r=>console.log(r.url(),r.failure()?.errorText))
+ const res=await p.goto(process.argv[2]||'https://ceir.maharshwe.shop/',{timeout:20000})
+ console.log(res.status(),await p.title())
+ await p.waitForFunction(()=>navigator.serviceWorker?.controller,null,{timeout:18000})
+ console.log(await session.send('Page.getInstallabilityErrors'))
+ console.log('rows',await p.locator('#prices tr').count())
+ await p.click('#quick',{timeout:5000})
+ await p.waitForSelector('#conversation[open]')
+ console.log('Ask QUICK opened',await p.locator('#thread').innerText())
+ await p.fill('#words','Redmi Note 14 အခွန်ဆောင်ဘယ်လောက်လဲ')
+ await p.click('#question button')
+ await p.waitForFunction(()=>document.querySelector('#thread').innerText.includes('ကျပ်'),null,{timeout:10000})
+ console.log(await p.locator('#thread .answer').last().innerText())
+}finally{await browser.close()}

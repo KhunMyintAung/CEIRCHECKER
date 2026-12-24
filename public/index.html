@@ -1,0 +1,62 @@
+<!doctype html><html lang="my"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="MS CEIR"><meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/ask.css"><script type="module" src="/ask.mjs"></script><script type="module" src="/install.mjs"></script>
+<meta name="theme-color" content="#0b3d2e"><link rel="icon" href="/mahar-shwe.png"><title>Mahar Shwe • CEIR</title><link rel="stylesheet" href="/style.css">
+<header><nav><a href="/" class="logo"><img src="/mahar-shwe.png" width="52" height="52" alt="">Mahar Shwe <span>CEIR</span></a><button id="install" aria-label="Install Mahar Shwe CEIR"><img src="/icons/download.svg" alt=""><span>Install</span></button><button id="admin"><img src="/icons/shield-user.svg">Admin</button></nav></header>
+<main id="home">
+<p id="offline" role="status" hidden></p><section class="hero">
+<div class="eyebrow"><i></i> CEIR TAX CHECK</div>
+<h1>ဖုန်းအခွန်ဈေးနှုန်း <em>စစ်ဆေးရန်</em></h1>
+<p>ဖုန်းအမျိုးအစား သို့မဟုတ် မော်ဒယ်အမည်ဖြင့် ရှာဖွေပါ။</p>
+<form id="search"><img src="/icons/search.svg"><input type="search" id="query" aria-label="Model" enterkeyhint="search" placeholder="Redmi Note 14"><button class="primary">ရှာဖွေရန်</button></form>
+<img class="art" src="/phone.svg" alt="">
+</section>
+<div class="bar"><h2><b><img src="/icons/list-filter.svg"></b><span id="listTitle">အခွန်ဈေးနှုန်းစာရင်း</span></h2>
+<select id="brand" aria-label="Brand"><option value="">Brand အားလုံး</option></select></div>
+<div class="panel"><table><thead><tr><th>ဖုန်းမော်ဒယ်</th><th>ကျသင့်ငွေ (ကျပ်)</th></tr></thead><tbody id="prices"></tbody></table><div id="empty" hidden>မော်ဒယ် မတွေ့ပါ။</div></div>
+<p class="note"><img src="/icons/info.svg">ဖော်ပြထားသော ဈေးနှုန်းများသည် ယခင်မှတ်တမ်းများအရ ဖြစ်ပြီး အမှန်တကယ် ဆောင်ရမည့် အခွန်နှင့် ကွာခြားနိုင်ပါသည်။</p>
+<button id="quick" class="primary"><img src="/icons/messages-square.svg" alt="">Ask QUICK</button>
+<dialog id="conversation" aria-label="Ask QUICK">
+<div class="qtop"><img width="38" height="38" src="/mahar-shwe.png" alt=""><div><strong>Ask QUICK</strong><small>Mahar Shwe • CEIR</small></div><button id="qclose" aria-label="ပိတ်ရန်">×</button></div>
+<div id="thread" role="log" aria-live="polite"></div>
+<div id="chips"><button>Redmi Note 13 အခွန်ဘယ်လောက်လဲ</button><button>Redmi Note 14</button><button id="partOption">မှန် / အပိုပစ္စည်း</button></div>
+<form id="question"><input id="words" autocomplete="off" required maxlength="200" enterkeyhint="send" placeholder="ဥပမာ Redmi Note 13" aria-label="မေးခွန်း"><button class="primary" aria-label="ပို့ရန်"><img src="/icons/send.svg" alt=""></button></form>
+<div class="qfoot"><span>မော်ဒယ် မကိုက်ရင်နဲ့ အပိုပစ္စည်းမေးရင် OpenRouter AI က မေးခွန်းတွေကို ဖတ်ပါမယ်။</span><button id="resetChat">အသစ်</button></div>
+</dialog>
+</main>
+<dialog><form id="login"><h2>Admin Login</h2><input type="password" name="password" required placeholder="စကားဝှက်" autocomplete="current-password"><p class="error"></p><div class="bar"><button type="button" id="cancel">ပိတ်ရန်</button><button class="primary">ဝင်ရန်</button></div></form></dialog>
+<dialog id="guide"><form method="dialog"><h2>Mahar Shwe CEIR</h2><p><strong>Android • Chrome</strong><br>⋮ ကိုနှိပ်ပြီး Add to Home screen → Install ကို ရွေးပါ။</p><p><strong>iPhone • Safari</strong><br>Share → Add to Home Screen ကိုရွေးပြီး Open as Web App ကိုဖွင့်ကာ Add နှိပ်ပါ။</p><button class="primary">ပိတ်ရန်</button></form></dialog>
+<main id="desk" hidden>
+<details id="quickSetup" class="panel">
+<summary>Ask QUICK • CEIR AI နဲ့ အပိုပစ္စည်း</summary>
+<p id="qstate" role="status"></p>
+<form id="keys" autocomplete="off">
+<label>Mahar POS MCP Token (optional)<input type="password" name="token" autocomplete="new-password" placeholder="mcp_…"></label>
+<button type="button" id="readCategories">Category စာရင်းယူရန်</button>
+<label>Spare Part Category<select id="category"><option value="">CEIR သီးသန့်</option></select></label>
+<label>OpenRouter API Key<input name="key" type="password" autocomplete="new-password" placeholder="sk-or-v1-…"></label>
+<label>OpenRouter Model ID<input name="modelId" required value="openai/gpt-4.1-mini"></label>
+<button class="primary" id="connect">စစ်ဆေးပြီး ချိတ်ရန်</button>
+</form>
+<p>Mahar POS → Settings → Account မှာ inventory:read ခွင့်ရှိတဲ့ MCP Token ထုတ်ပါ။ ရွေးထားတဲ့ Category နဲ့ အောက်ခံ Category တွေရဲ့ ရောင်းဈေး၊ ရှိ/မရှိကို ဖောက်သည်တွေ မြင်ရပါမယ်။ OpenRouter မှာ အသုံးစရိတ် ကန့်သတ်ထားနိုင်ပါတယ်။</p>
+<button id="disconnect" hidden>ချိတ်ဆက်မှုဖြုတ်ပြီး Key များ ဖျက်ရန်</button>
+</details>
+<div class="bar"><h2>CEIR မှတ်တမ်းများ</h2><button id="upload" class="primary"><img src="/icons/file-up.svg"> Paid PDF တင်ရန်</button><input hidden type="file" id="pdf" accept="application/pdf"></div>
+<p>စာရင်းထဲမှာ မရှိသေးလည်း PDF တင်နိုင်ပါတယ်။ Application ID အသစ်ဆိုရင် Paid မှတ်တမ်း တန်းသိမ်းပြီး ရှိပြီးသားဆိုရင် အဲဒီမှတ်တမ်းကို ပြင်ပေးပါမယ်။ မူရင်းဖိုင်ကို မသိမ်းပါ။</p>
+<div id="msg" role="status">Application ID၊ Model နဲ့ ငွေပမာဏ ပြည့်စုံရင် အလိုအလျောက် သိမ်းပါမယ်။</div>
+<form id="record" class="panel">
+<label>Application ID<input name="id" required placeholder="MM-CR-…" autocomplete="off"></label>
+<label>Brand / Model<input name="model" required placeholder="Redmi Note 13 Pro 5G" maxlength="100"></label>
+<label>ငွေပမာဏ (ကျပ်)<input name="price" inputmode="numeric" required placeholder="120,000"></label>
+<label>IMEI 1 (optional)<input name="first" pattern="[0-9]{15}" inputmode="numeric"></label>
+<label>IMEI 2 (optional)<input name="second" pattern="[0-9]{15}( [0-9]{15}){0,2}" inputmode="numeric"></label>
+<label>ဈေးတွက်နည်း<select name="mode"><option value="cost">ကုန်ကျငွေ + 23,000 ကျပ်</option><option value="direct">ဖောက်သည်ဈေး အတိအကျ</option><option value="pdf">PDF • ထောင်ပြည့်အပေါ်ယူ + 20,000</option></select></label>
+<label>Status<select name="paid"><option>Unpaid</option><option>Paid</option></select></label>
+<output id="preview"></output>
+<div><button type="button" id="clear">အသစ်</button></div>
+</form>
+<input type="search" id="filter" placeholder="Application ID / IMEI / Model">
+<div class="panel scroll"><table><thead><tr><th>Application ID</th><th>Model</th><th>IMEI</th><th>မူရင်းငွေ</th><th>ဖောက်သည်ဈေး</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main><script type="module" src="/app.mjs"></script></html>
+

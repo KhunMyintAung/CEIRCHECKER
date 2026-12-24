@@ -1,0 +1,20 @@
+{
+  "name": "ceir",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/noto-sans-myanmar": "^5.3.1",
+    "lucide-static": "^1.96.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
