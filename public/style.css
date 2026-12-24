@@ -291,3 +291,27 @@ table.excel tr.clickable:active{background:#d9efe3}
 #install{background:#fff;border-color:#dbe3e8;color:#0b6645}
 #install img{filter:brightness(0) saturate(100%) invert(43%) sepia(74%) saturate(744%) hue-rotate(125deg)}
 html[data-theme=dark] #install{background:#173128;color:#8fe3bd}
+
+/* Clean compact Admin */
+#desk{padding-bottom:40px}
+#desk .panel{padding:14px;border-radius:16px}
+#desk .bar{margin:14px 0 10px}
+#desk h2{font-size:17px}
+#msg{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+#record{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#record label{font-size:12.5px;font-weight:700;color:var(--mut)}
+#record input,#record select{margin-top:4px;padding:8px 10px;border-radius:9px;font-size:14px}
+#record output{grid-column:1/-1;font-weight:800;color:#0d8053;font-size:15px}
+#record>div{grid-column:1/-1}
+#record>div button{width:100%}
+#filter{width:100%;margin:14px 0 10px;padding:9px 12px;border-radius:10px}
+#desk .scroll{padding:0;overflow:auto}
+#desk table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#desk th{background:#0b3d2e;color:#eafff3;font-size:12px;padding:7px 9px;text-align:left;white-space:nowrap}
+#desk td{padding:6px 9px;border:1px solid #dfe7e2;font-size:13px;white-space:nowrap}
+#desk tbody tr:nth-child(even){background:#f4f8f5}
+#desk td button{padding:2px 6px;font-size:12.5px;font-weight:700;color:#0d8053;border:0;background:transparent}
+#desk details.visitor{margin-top:16px}
+#desk details.visitor summary{font-weight:800;cursor:pointer}
+#visitSummary{font-size:13px;color:var(--mut);margin:10px 0}
+@media(max-width:680px){#record{grid-template-columns:1fr 1fr;gap:8px}#record label{font-size:11.5px}}
