@@ -251,7 +251,11 @@ function applyTheme(dark){
 }
 let savedTheme;try{savedTheme=localStorage.getItem('ceir-theme')}catch{}
 applyTheme(savedTheme?savedTheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
-themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme!=='dark')
+themeBtn.onclick=()=>{
+ const next=document.documentElement.dataset.theme!=='dark'
+ if(document.startViewTransition)document.startViewTransition(()=>applyTheme(next))
+ else applyTheme(next)
+}
 
 
 // Ad banner shows only occasionally (about 1 in 4 visits) to keep the page clean.

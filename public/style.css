@@ -359,3 +359,9 @@ html[data-theme=dark] #prices tr:hover{background:#16281f}
  #prices .price{width:82px;font-size:14.5px}
  #prices td:last-child{width:98px}
 }
+
+/* Smooth dark mode */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:ease}
+body,header,.panel,.hero,.tag,.exact-card,button,input,select,td,th,dialog,#search{
+ transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
