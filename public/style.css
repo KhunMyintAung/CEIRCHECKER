@@ -315,3 +315,13 @@ html[data-theme=dark] #install{background:#173128;color:#8fe3bd}
 #desk details.visitor summary{font-weight:800;cursor:pointer}
 #visitSummary{font-size:13px;color:var(--mut);margin:10px 0}
 @media(max-width:680px){#record{grid-template-columns:1fr 1fr;gap:8px}#record label{font-size:11.5px}}
+
+/* Clean price list: no boxes, light dividers only */
+#prices td{border:0!important;border-bottom:1px solid #e8efe9!important;padding:11px 8px!important;background:transparent!important}
+#prices tr{background:transparent!important}
+#prices td.num{color:#9db3a6;font-size:12px;width:30px;text-align:right}
+#prices .price{text-align:right;font-weight:800;color:#0d8053;white-space:nowrap}
+#prices .tag{background:transparent!important;padding:0;font-size:11px;white-space:nowrap}
+#prices .tag.ok{color:#087853}
+#prices .tag.est{color:#b3261e}
+html[data-theme=dark] #prices td{border-bottom-color:#22362b!important}
