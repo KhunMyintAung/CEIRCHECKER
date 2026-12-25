@@ -325,3 +325,6 @@ html[data-theme=dark] #install{background:#173128;color:#8fe3bd}
 #prices .tag.ok{color:#087853}
 #prices .tag.est{color:#b3261e}
 html[data-theme=dark] #prices td{border-bottom-color:#22362b!important}
+#prices tr{animation:none!important;border-bottom:1px solid #e8efe9}
+#prices td{border-bottom:0!important;vertical-align:middle}
+html[data-theme=dark] #prices tr{border-bottom-color:#22362b}
