@@ -1,4 +1,5 @@
 import {quickRoutes} from './quick.mjs'
+import {settingsStore} from './pos.mjs'
 import {estimatePrices} from './estimates.mjs'
 import {customerPrice,fullModel,privateNumber} from './public/pricing.mjs'
 import {createServer} from 'node:http'
@@ -29,7 +30,29 @@ function modelOf(ua){
  return ''
 }
 const MODEL_NAMES={'22111317G':'Redmi Note 12 5G (Global)','22111317PG':'Redmi Note 12 5G (Global)','22101316G':'Redmi Note 12 Pro 5G','22101316C':'Redmi Note 12 Pro 5G','ALI-NX1':'Honor X9b','ANY-NX1':'Honor X7b','CLK-NX1':'Honor X8b','ELI-NX9':'Honor Magic6 Pro','BVL-N49':'Honor Magic V2','RMO-NX1':'Honor 200','REA-NX9':'Honor 200 Pro'}
-function friendlyModel(m){return MODEL_NAMES[m]||m}
+db.exec('CREATE TABLE IF NOT EXISTS model_names(code TEXT PRIMARY KEY,name TEXT)')
+const modelCache=new Map(db.prepare('SELECT code,name FROM model_names').all().map(r=>[r.code,r.name]))
+function friendlyModel(m){return MODEL_NAMES[m]||modelCache.get(m)||m}
+const aiStore=settingsStore(db,password)
+async function lookupModelName(code){
+ if(!code||MODEL_NAMES[code]||modelCache.has(code)||!/^[A-Za-z0-9-]{4,30}$/.test(code))return
+ modelCache.set(code,code) // avoid repeat calls while pending/failed
+ try{
+  const config=aiStore.get()
+  if(!config?.key||!config?.model)return
+  const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',
+   headers:{Authorization:'Bearer '+config.key,'Content-Type':'application/json'},
+   body:JSON.stringify({model:config.model,temperature:0,max_tokens:40,messages:[
+    {role:'system',content:'You identify Android phone model codes. Reply with ONLY the retail phone name (brand + model + variant), e.g. "Redmi Note 12 5G (Global)". If unknown, reply UNKNOWN.'},
+    {role:'user',content:'Phone model code: '+code}]})})
+  const data=await res.json()
+  const name=String(data.choices?.[0]?.message?.content||'').trim().slice(0,80)
+  if(name&&name!=='UNKNOWN'&&/[a-z]/i.test(name)){
+   modelCache.set(code,name)
+   db.prepare('INSERT OR REPLACE INTO model_names VALUES(?,?)').run(code,name)
+  }
+ }catch{}
+}
 function osOf(ua){
  const a=ua.match(/Android ([\d.]+)/i);if(a)return 'Android '+a[1]
  const i=ua.match(/OS ([\d_]+) like Mac/i);if(i)return 'iOS '+i[1].replaceAll('_','.')
@@ -106,6 +129,7 @@ createServer(async(req,res)=>{
   const ua=String(req.headers['user-agent']||'').slice(0,300)
   const clean=v=>String(v||'').slice(0,80)
   try{logVisit.run(new Date().toISOString(),String(req.headers['cf-connecting-ip']||req.socket.remoteAddress||''),ua,clean(data.model)||modelOf(ua),clean(data.os)||osOf(ua),clean(data.screen),clean(data.lang),clean(data.tz),data.standalone?'App':'Browser')}catch{}
+  lookupModelName(clean(data.model)||modelOf(ua))
   return send(true)
  }
  if(path==='/login'){
