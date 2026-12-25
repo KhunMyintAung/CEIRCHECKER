@@ -28,7 +28,7 @@ function modelOf(ua){
  if(/Macintosh/i.test(ua))return 'Mac'
  return ''
 }
-const MODEL_NAMES={'22111317G':'Honor X9b','22111317PG':'Honor X9b','ALI-NX1':'Honor X9b','ANY-NX1':'Honor X7b','CLK-NX1':'Honor X8b','ELI-NX9':'Honor Magic6 Pro','BVL-N49':'Honor Magic V2','RMO-NX1':'Honor 200','REA-NX9':'Honor 200 Pro'}
+const MODEL_NAMES={'22111317G':'Redmi Note 12 5G (Global)','22111317PG':'Redmi Note 12 5G (Global)','22101316G':'Redmi Note 12 Pro 5G','22101316C':'Redmi Note 12 Pro 5G','ALI-NX1':'Honor X9b','ANY-NX1':'Honor X7b','CLK-NX1':'Honor X8b','ELI-NX9':'Honor Magic6 Pro','BVL-N49':'Honor Magic V2','RMO-NX1':'Honor 200','REA-NX9':'Honor 200 Pro'}
 function friendlyModel(m){return MODEL_NAMES[m]||m}
 function osOf(ua){
  const a=ua.match(/Android ([\d.]+)/i);if(a)return 'Android '+a[1]
