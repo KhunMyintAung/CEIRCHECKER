@@ -328,3 +328,34 @@ html[data-theme=dark] #prices td{border-bottom-color:#22362b!important}
 #prices tr{animation:none!important;border-bottom:1px solid #e8efe9}
 #prices td{border-bottom:0!important;vertical-align:middle}
 html[data-theme=dark] #prices tr{border-bottom-color:#22362b}
+
+/* Premium price list */
+#home .panel{border-radius:20px;box-shadow:0 18px 45px rgba(11,61,46,.08);border:1px solid #e3ede5;overflow:hidden}
+#prices{table-layout:fixed}
+#prices td{padding:14px 16px!important;font-size:15px}
+#prices td.num{width:44px;font-size:12px;font-weight:700;color:#a7bcae}
+#prices td:nth-child(2){font-weight:650;color:#123b2c;letter-spacing:.1px}
+#prices .price{width:150px;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+#prices td:last-child{width:160px;text-align:right}
+#prices .tag{display:inline-block;padding:3px 11px;border-radius:999px;font-size:11.5px;font-weight:750}
+#prices .tag.ok{background:#e7f6ee;color:#087853}
+#prices .tag.est{background:#fdecec;color:#b3261e}
+#prices tr{transition:background .15s}
+#prices tr:hover{background:#f5fbf7}
+html[data-theme=dark] #home .panel{border-color:#22362b;box-shadow:none}
+html[data-theme=dark] #prices td:nth-child(2){color:#e6f4ec}
+html[data-theme=dark] #prices tr:hover{background:#16281f}
+@media(max-width:680px){
+ #prices td{padding:12px 10px!important;font-size:14px}
+ #prices td.num{width:30px}
+ #prices .price{width:92px;font-size:15px}
+ #prices td:last-child{width:104px}
+ #prices .tag{padding:2px 8px;font-size:10.5px}
+}
+@media(max-width:680px){
+ #prices td{padding:12px 7px!important}
+ #prices td.num{width:26px}
+ #prices td:nth-child(2){font-size:13.5px}
+ #prices .price{width:82px;font-size:14.5px}
+ #prices td:last-child{width:98px}
+}
