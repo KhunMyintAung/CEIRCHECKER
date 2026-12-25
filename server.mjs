@@ -128,7 +128,10 @@ createServer(async(req,res)=>{
  if(path==='/visit'){
   const ua=String(req.headers['user-agent']||'').slice(0,300)
   const clean=v=>String(v||'').slice(0,80)
-  try{logVisit.run(new Date().toISOString(),String(req.headers['cf-connecting-ip']||req.socket.remoteAddress||''),ua,clean(data.model)||modelOf(ua),clean(data.os)||osOf(ua),clean(data.screen),clean(data.lang),clean(data.tz),data.standalone?'App':'Browser')}catch{}
+  const ip=String(req.headers['cf-connecting-ip']||req.socket.remoteAddress||'')
+  const recent=db.prepare('SELECT at FROM visits WHERE ip=? AND ua=? ORDER BY rowid DESC LIMIT 1').get(ip,ua)
+  if(!recent||Date.now()-new Date(recent.at).getTime()>60000)
+   try{logVisit.run(new Date().toISOString(),ip,ua,clean(data.model)||modelOf(ua),clean(data.os)||osOf(ua),clean(data.screen),clean(data.lang),clean(data.tz),data.standalone?'App':'Browser')}catch{}
   lookupModelName(clean(data.model)||modelOf(ua))
   return send(true)
  }

@@ -140,6 +140,7 @@ function list(){
  }
 }
 $('filter').oninput=()=>{list();const q=$('filter').value.trim().toUpperCase();showDetail(records.find(r=>r.id===q)||null)}
+setInterval(()=>{if(!$('desk').hidden)refresh()},15000)
 async function refresh(){
  records=await api('records',{})
  list()
@@ -259,8 +260,6 @@ try{if(Math.random()<0.25)$('adBanner').hidden=false}catch{}
 // Detailed visitor beacon (device model via UA hints when available)
 ;(async()=>{
  try{
-  if(sessionStorage.getItem('ceir-visit'))return
-  sessionStorage.setItem('ceir-visit','1')
   let model='',os=''
   try{const h=await navigator.userAgentData?.getHighEntropyValues(['model','platform','platformVersion']);model=h?.model||'';os=h?.platform?h.platform+' '+(h.platformVersion||''):''}catch{}
   await fetch('/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
