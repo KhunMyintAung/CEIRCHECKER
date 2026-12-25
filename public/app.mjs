@@ -148,7 +148,7 @@ async function refresh(){
   $('visitSummary').textContent=`စုစုပေါင်း ${v.total} ကြိမ် · လူ ${v.unique} ယောက် · ဒီနေ့ ${v.today} ကြိမ် (လူ ${v.todayUnique} ယောက်) · `+Object.entries(v.devices).map(([k,n])=>k+' '+n).join(' · ')
   $('visitRows').replaceChildren(...v.recent.map(r=>{
    const tr=el('tr','')
-   tr.append(el('td',new Date(r.at).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})),el('td',r.ip),el('td',r.device),el('td',r.browser))
+   tr.append(el('td',new Date(r.at).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})),el('td',r.ip),el('td',[r.model||r.device,r.os].filter(Boolean).join(' · ')),el('td',[r.browser,r.screen,r.lang,r.standalone].filter(Boolean).join(' · ')))
    return tr
   }))
  }catch{}
@@ -255,3 +255,20 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme!=='dark')
 
 // Ad banner shows only occasionally (about 1 in 4 visits) to keep the page clean.
 try{if(Math.random()<0.25)$('adBanner').hidden=false}catch{}
+
+// Detailed visitor beacon (device model via UA hints when available)
+;(async()=>{
+ try{
+  if(sessionStorage.getItem('ceir-visit'))return
+  sessionStorage.setItem('ceir-visit','1')
+  let model='',os=''
+  try{const h=await navigator.userAgentData?.getHighEntropyValues(['model','platform','platformVersion']);model=h?.model||'';os=h?.platform?h.platform+' '+(h.platformVersion||''):''}catch{}
+  await fetch('/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   model,os,
+   screen:screen.width+'x'+screen.height,
+   lang:navigator.language||'',
+   tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'',
+   standalone:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
+  })})
+ }catch{}
+})()

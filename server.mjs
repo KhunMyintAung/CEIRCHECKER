@@ -15,9 +15,26 @@ if(!password)throw Error('Admin password required')
 const db=new DatabaseSync(process.env.TEST_DB||'private/records.sqlite')
 db.exec('CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY,brand TEXT,model TEXT,imei TEXT,price INTEGER,paid INTEGER,date TEXT)')
 db.exec('CREATE TABLE IF NOT EXISTS visits(at TEXT,ip TEXT,ua TEXT)')
-const logVisit=db.prepare('INSERT INTO visits VALUES(?,?,?)')
+for(const c of ['model','os','screen','lang','tz','standalone'])if(!db.prepare('PRAGMA table_info(visits)').all().some(x=>x.name===c))db.exec('ALTER TABLE visits ADD COLUMN '+c+' TEXT')
+const logVisit=db.prepare('INSERT INTO visits(at,ip,ua,model,os,screen,lang,tz,standalone) VALUES(?,?,?,?,?,?,?,?,?)')
 function deviceOf(ua){return /Android/i.test(ua)?'Android':/iPhone|iPad/i.test(ua)?'iPhone/iPad':/Windows/i.test(ua)?'Windows':/Macintosh/i.test(ua)?'Mac':/bot|crawler|spider/i.test(ua)?'Bot':'Other'}
-function browserOf(ua){return /Edg\//.test(ua)?'Edge':/Firefox/.test(ua)?'Firefox':/Chrome/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'Other'}
+function browserOf(ua){const m=ua.match(/(Edg|Chrome|Firefox|Version)\/([\d.]+)/);const name=/Edg\//.test(ua)?'Edge':/Firefox/.test(ua)?'Firefox':/Chrome/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'Other';return m?name+' '+m[2].split('.')[0]:name}
+function modelOf(ua){
+ const a=ua.match(/Android [\d.]+;\s*([^;)]+?)(?:\s+Build\/|;|\))/i)
+ if(a&&!/^K$/i.test(a[1].trim()))return a[1].trim()
+ if(/iPhone/i.test(ua))return 'iPhone'
+ if(/iPad/i.test(ua))return 'iPad'
+ if(/Windows/i.test(ua))return 'Windows PC'
+ if(/Macintosh/i.test(ua))return 'Mac'
+ return ''
+}
+function osOf(ua){
+ const a=ua.match(/Android ([\d.]+)/i);if(a)return 'Android '+a[1]
+ const i=ua.match(/OS ([\d_]+) like Mac/i);if(i)return 'iOS '+i[1].replaceAll('_','.')
+ if(/Windows NT 10/i.test(ua))return 'Windows 10/11'
+ const m=ua.match(/Mac OS X ([\d_]+)/i);if(m)return 'macOS '+m[1].replaceAll('_','.')
+ return ''
+}
 if(!db.prepare('PRAGMA table_info(records)').all().some(c=>c.name==='mode')){
  db.exec("ALTER TABLE records ADD COLUMN mode TEXT NOT NULL DEFAULT 'direct'")
  // The only paid record before this migration was the original CEIR import.
@@ -68,7 +85,6 @@ createServer(async(req,res)=>{
  if(/^\/(pdf|pdf\.worker)\.mjs$/.test(path))file='node_modules/pdfjs-dist/legacy/build'+path
  if(/^\/standard_fonts\/[\w-]+\.pfb$/.test(path))file='node_modules/pdfjs-dist'+path
  if(/^\/[47]00\.woff2$/.test(path))file='node_modules/@fontsource/noto-sans-myanmar/files/noto-sans-myanmar-myanmar-'+path.slice(1,4)+'-normal.woff2'
- if(path==='/'&&file){try{logVisit.run(new Date().toISOString(),String(req.headers['cf-connecting-ip']||req.socket.remoteAddress||''),String(req.headers['user-agent']||'').slice(0,300))}catch{}}
  if(file&&typeof file==='string'){
  const bytes=readFileSync(file)
  res.setHeader('Content-Type',types[file.split('.').pop()]);return res.end(bytes)
@@ -84,6 +100,12 @@ createServer(async(req,res)=>{
  const data=JSON.parse(body)
  const token=req.headers.cookie?.match(/(?:^|; )session=(\w+)/)?.[1]
  if(path==='/ask')return quick(path,data,remote?req.headers['cf-connecting-ip']:req.socket.remoteAddress,send)
+ if(path==='/visit'){
+  const ua=String(req.headers['user-agent']||'').slice(0,300)
+  const clean=v=>String(v||'').slice(0,80)
+  try{logVisit.run(new Date().toISOString(),String(req.headers['cf-connecting-ip']||req.socket.remoteAddress||''),ua,clean(data.model)||modelOf(ua),clean(data.os)||osOf(ua),clean(data.screen),clean(data.lang),clean(data.tz),data.standalone?'App':'Browser')}catch{}
+  return send(true)
+ }
  if(path==='/login'){
  attempts=attempts.filter(t=>Date.now()-t<60000)
  if(attempts.length>=8)return send('တစ်မိနစ်ကြာမှ ထပ်စမ်းပါ။',429)
@@ -99,14 +121,14 @@ createServer(async(req,res)=>{
  if(path==='/logout'){sessions.delete(token);return send(true)}
  if(path==='/records')return send(db.prepare('SELECT * FROM records ORDER BY rowid DESC').all())
  if(path==='/visits'){
-  const all=db.prepare('SELECT at,ip,ua FROM visits ORDER BY rowid DESC').all()
+  const all=db.prepare('SELECT * FROM visits ORDER BY rowid DESC').all()
   const today=new Date(Date.now()+23400000).toISOString().slice(0,10)
   const todayRows=all.filter(v=>new Date(new Date(v.at).getTime()+23400000).toISOString().slice(0,10)===today)
   const uniq=rows=>new Set(rows.map(v=>v.ip+'|'+v.ua)).size
   const devices={}
   for(const v of all)devices[deviceOf(v.ua)]=(devices[deviceOf(v.ua)]||0)+1
   return send({total:all.length,unique:uniq(all),today:todayRows.length,todayUnique:uniq(todayRows),devices,
-   recent:all.slice(0,50).map(v=>({at:v.at,ip:v.ip,device:deviceOf(v.ua),browser:browserOf(v.ua)}))})
+   recent:all.slice(0,50).map(v=>({at:v.at,ip:v.ip,device:deviceOf(v.ua),model:v.model||modelOf(v.ua),os:v.os||osOf(v.ua),browser:browserOf(v.ua),screen:v.screen||'',lang:v.lang||'',tz:v.tz||'',standalone:v.standalone||''}))})
  }
  if(path==='/save'){
  const {id,imei='',price,paid}=data
