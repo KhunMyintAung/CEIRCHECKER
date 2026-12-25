@@ -57,7 +57,9 @@ function reset(){
 }
 reset()
 $('resetChat').onclick=reset
-$('quick').onclick=()=>{chat.showModal();if(!matchMedia('(pointer: coarse)').matches)words.focus()}
+function openChat(){chat.showModal();if(!matchMedia('(pointer: coarse)').matches)words.focus()}
+$('quick').onclick=openChat
+if(new URLSearchParams(location.search).has('ask'))openChat()
 $('qclose').onclick=()=>chat.close()
 $('chips').onclick=e=>{
  if(e.target.tagName!=='BUTTON')return
