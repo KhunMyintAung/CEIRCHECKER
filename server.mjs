@@ -82,7 +82,14 @@ async function estimateList(){
   .map(r=>{const model=fullModel(r.brand,r.model);return{brand:BRANDS[r.brand.toLowerCase()]||model.split(' ')[0],model,price:Math.ceil((r.amount+30000)/1000)*1000,confirmed:false}})
   .filter(r=>!seen.has(modelKey(r.model))&&!privateNumber(r.model))
 }
-const sessions=new Map()
+db.exec('CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,expires INTEGER)')
+const SESSION_MS=90*24*60*60*1000
+const sessions={
+ get(k){return db.prepare('SELECT expires FROM sessions WHERE token=?').get(k)?.expires},
+ set(k,v){db.prepare('INSERT OR REPLACE INTO sessions VALUES(?,?)').run(k,v)},
+ delete(k){db.prepare('DELETE FROM sessions WHERE token=?').run(k)},
+ prune(){db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now())}
+}
 const find=id=>db.prepare('SELECT * FROM records WHERE id=?').get(id)
 const put=db.prepare('INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?,?,?)')
 const port=Number(process.env.PORT||3031)
@@ -140,9 +147,9 @@ createServer(async(req,res)=>{
  if(attempts.length>=8)return send('တစ်မိနစ်ကြာမှ ထပ်စမ်းပါ။',429)
  if(data.password!==password){attempts.push(Date.now());return send('စကားဝှက် မှားနေပါတယ်။',401)}
  const key=randomBytes(32).toString('hex')
- for(const [id,end] of sessions)if(end<=Date.now())sessions.delete(id)
- sessions.set(key,Date.now()+28800000)
- res.setHeader('Set-Cookie','session='+key+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800'+(remote?'; Secure':''))
+ sessions.prune()
+ sessions.set(key,Date.now()+SESSION_MS)
+ res.setHeader('Set-Cookie','session='+key+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=7776000'+(remote?'; Secure':''))
  return send(true)
  }
  if(!(sessions.get(token)>Date.now()))return send('Admin အဖြစ် ဝင်ပါ။',401)
