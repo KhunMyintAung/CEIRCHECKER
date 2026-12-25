@@ -28,6 +28,8 @@ function modelOf(ua){
  if(/Macintosh/i.test(ua))return 'Mac'
  return ''
 }
+const MODEL_NAMES={'22111317G':'Honor X9b','22111317PG':'Honor X9b','ALI-NX1':'Honor X9b','ANY-NX1':'Honor X7b','CLK-NX1':'Honor X8b','ELI-NX9':'Honor Magic6 Pro','BVL-N49':'Honor Magic V2','RMO-NX1':'Honor 200','REA-NX9':'Honor 200 Pro'}
+function friendlyModel(m){return MODEL_NAMES[m]||m}
 function osOf(ua){
  const a=ua.match(/Android ([\d.]+)/i);if(a)return 'Android '+a[1]
  const i=ua.match(/OS ([\d_]+) like Mac/i);if(i)return 'iOS '+i[1].replaceAll('_','.')
@@ -128,7 +130,7 @@ createServer(async(req,res)=>{
   const devices={}
   for(const v of all)devices[deviceOf(v.ua)]=(devices[deviceOf(v.ua)]||0)+1
   return send({total:all.length,unique:uniq(all),today:todayRows.length,todayUnique:uniq(todayRows),devices,
-   recent:all.slice(0,50).map(v=>({at:v.at,ip:v.ip,device:deviceOf(v.ua),model:v.model||modelOf(v.ua),os:v.os||osOf(v.ua),browser:browserOf(v.ua),screen:v.screen||'',lang:v.lang||'',tz:v.tz||'',standalone:v.standalone||''}))})
+   recent:all.slice(0,50).map(v=>({at:v.at,ip:v.ip,device:deviceOf(v.ua),model:friendlyModel(v.model||modelOf(v.ua)),os:v.os||osOf(v.ua),browser:browserOf(v.ua),screen:v.screen||'',lang:v.lang||'',tz:v.tz||'',standalone:v.standalone||''}))})
  }
  if(path==='/save'){
  const {id,imei='',price,paid}=data
