@@ -77,10 +77,15 @@ const quick=quickRoutes(db,password,publicPrices,estimateList)
 const modelKey=m=>m.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const BRANDS={oppo:'OPPO',vivo:'vivo',iphone:'iPhone',iqoo:'iQOO',oneplus:'OnePlus',samsung:'Samsung',redmi:'Redmi',xiaomi:'Xiaomi',tecno:'Tecno',infinix:'Infinix',honor:'Honor',huawei:'Huawei',google:'Google',realme:'Realme',itel:'Itel'}
 async function estimateList(){
- const seen=new Set(publicPrices().map(r=>modelKey(r.model)))
+ const seen=new Set()
+ for(const r of publicPrices()){
+  const k=modelKey(r.model);seen.add(k)
+  const words=k.split(' ')
+  if(words.length>1)seen.add(words.slice(1).join(' ')) // "apple iphone 13" also covers "iphone 13"
+ }
  return (await estimatePrices())
   .map(r=>{const model=fullModel(r.brand,r.model);return{brand:BRANDS[r.brand.toLowerCase()]||model.split(' ')[0],model,price:Math.ceil((r.amount+30000)/1000)*1000,confirmed:false}})
-  .filter(r=>!seen.has(modelKey(r.model))&&!privateNumber(r.model))
+  .filter(r=>{const k=modelKey(r.model);const w=k.split(' ');return !seen.has(k)&&!(w.length>1&&seen.has(w.slice(1).join(' ')))&&!privateNumber(r.model)})
 }
 db.exec('CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,expires INTEGER)')
 const SESSION_MS=90*24*60*60*1000
