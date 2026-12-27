@@ -378,3 +378,26 @@ body,header,.panel,.hero,.tag,.exact-card,button,input,select,td,th,dialog,#sear
 .step-nav button{flex:1;padding:12px}
 html[data-theme=dark] #record .steps span{background:#22382f}
 html[data-theme=dark] #record .steps span.on{background:#2fbf8f}
+
+/* Smooth Admin */
+#desk{animation:deskIn .4s ease both}
+@keyframes deskIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#desk .panel,#desk details.panel{transition:box-shadow .3s ease,background-color .45s ease}
+#record .steps span{transition:background-color .35s ease}
+#record .step{animation:stepIn .32s ease both}
+#record .step.back{animation-name:stepBack}
+@keyframes stepIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+#desk button{transition:transform .15s ease,background-color .25s ease,box-shadow .25s ease,opacity .25s ease}
+#desk button:active{transform:scale(.97)}
+#desk input,#desk select{transition:border-color .25s ease,box-shadow .25s ease,background-color .45s ease}
+#desk input:focus,#desk select:focus{outline:none;border-color:#0d8053;box-shadow:0 0 0 3px rgba(13,128,83,.16)}
+#rows tr{animation:rowIn .3s ease both;transition:background-color .2s ease}
+@keyframes rowIn{from{opacity:0}to{opacity:1}}
+#recordDetail{animation:stepIn .32s ease both}
+#msg{transition:opacity .3s ease,color .3s ease}
+#desk details>summary{cursor:pointer;transition:color .2s ease}
+@media(prefers-reduced-motion:reduce){
+ #desk,#record .step,#rows tr,#recordDetail{animation:none}
+ #desk button:active{transform:none}
+}

@@ -280,8 +280,9 @@ try{if(Math.random()<0.25)$('adBanner').hidden=false}catch{}
 let step=1
 const stepNames=['Application ID','Model','IMEI','ငွေပမာဏ']
 function showStep(n){
+ const back=n<step
  step=Math.min(4,Math.max(1,n))
- document.querySelectorAll('#record .step').forEach(s=>s.hidden=+s.dataset.step!==step)
+ document.querySelectorAll('#record .step').forEach(s=>{s.hidden=+s.dataset.step!==step;s.classList.toggle('back',back)})
  $('stepBar').replaceChildren(...stepNames.map((name,i)=>{
   const bar=el('span','',i<step?'on':'');bar.title=name;return bar
  }))
