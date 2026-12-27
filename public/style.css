@@ -365,3 +365,16 @@ html[data-theme=dark] #prices tr:hover{background:#16281f}
 body,header,.panel,.hero,.tag,.exact-card,button,input,select,td,th,dialog,#search{
  transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* Manual entry wizard */
+#record{display:block}
+#record .steps{display:flex;gap:6px;margin-bottom:14px}
+#record .steps span{flex:1;height:5px;border-radius:99px;background:#dfe9e1}
+#record .steps span.on{background:#0d8053}
+#record .step{display:grid;gap:12px}
+#record .step label{font-size:14px}
+#record .step input,#record .step select{padding:12px;font-size:16px}
+.step-nav{display:flex;gap:10px;margin-top:16px}
+.step-nav button{flex:1;padding:12px}
+html[data-theme=dark] #record .steps span{background:#22382f}
+html[data-theme=dark] #record .steps span.on{background:#2fbf8f}

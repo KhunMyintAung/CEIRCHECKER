@@ -43,15 +43,24 @@
 <div class="bar"><h2>CEIR မှတ်တမ်းများ</h2><button id="upload" class="primary"><img src="/icons/file-up.svg"> Paid PDF တင်ရန်</button><input hidden type="file" id="pdf" accept="application/pdf"></div>
 <div id="msg" role="status">Application ID၊ Model နဲ့ ငွေပမာဏ ပြည့်စုံရင် အလိုအလျောက် သိမ်းပါမယ်။</div>
 <form id="record" class="panel">
-<label>Application ID<input name="id" required placeholder="MM-CR-…" autocomplete="off"></label>
-<label>Brand / Model<input name="model" required placeholder="Redmi Note 13 Pro 5G" maxlength="100"></label>
-<label>ငွေပမာဏ (ကျပ်)<input name="price" inputmode="numeric" required placeholder="120,000"></label>
+<div class="steps" id="stepBar"></div>
+<section class="step" data-step="1"><label>Application ID<input name="id" required placeholder="MM-CR-…" autocomplete="off"></label></section>
+<section class="step" data-step="2" hidden><label>Brand / Model<input name="model" required placeholder="Redmi Note 13 Pro 5G" maxlength="100"></label></section>
+<section class="step" data-step="3" hidden>
 <label>IMEI 1 (optional)<input name="first" pattern="[0-9]{15}" inputmode="numeric"></label>
 <label>IMEI 2 (optional)<input name="second" pattern="[0-9]{15}( [0-9]{15}){0,2}" inputmode="numeric"></label>
+</section>
+<section class="step" data-step="4" hidden>
+<label>ငွေပမာဏ (ကျပ်)<input name="price" inputmode="numeric" required placeholder="120,000"></label>
 <label>ဈေးတွက်နည်း<select name="mode"><option value="cost">ကုန်ကျငွေ + 23,000 ကျပ်</option><option value="direct">ဖောက်သည်ဈေး အတိအကျ</option><option value="pdf">PDF • ထောင်ပြည့်အပေါ်ယူ + 20,000</option></select></label>
 <label>Status<select name="paid"><option>Unpaid</option><option>Paid</option></select></label>
 <output id="preview"></output>
-<div><button type="button" id="clear">အသစ်</button></div>
+</section>
+<div class="step-nav">
+<button type="button" id="stepBack" hidden>← နောက်သို့</button>
+<button type="button" id="stepNext" class="primary">ရှေ့သို့ →</button>
+<button type="button" id="clear">အသစ်</button>
+</div>
 </form>
 <input type="search" id="filter" placeholder="Application ID / IMEI / Model ရှာရန်">
 <section id="recordDetail" class="panel detail" hidden></section>

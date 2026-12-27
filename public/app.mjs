@@ -275,3 +275,35 @@ try{if(Math.random()<0.25)$('adBanner').hidden=false}catch{}
   })})
  }catch{}
 })()
+
+// Manual entry wizard: Application ID → Model → IMEI 1/2 → Amount
+let step=1
+const stepNames=['Application ID','Model','IMEI','ငွေပမာဏ']
+function showStep(n){
+ step=Math.min(4,Math.max(1,n))
+ document.querySelectorAll('#record .step').forEach(s=>s.hidden=+s.dataset.step!==step)
+ $('stepBar').replaceChildren(...stepNames.map((name,i)=>{
+  const bar=el('span','',i<step?'on':'');bar.title=name;return bar
+ }))
+ $('stepBack').hidden=step===1
+ $('stepNext').textContent=step===4?'သိမ်းမယ် ✓':'ရှေ့သို့ →'
+ const input=document.querySelector(`#record .step[data-step="${step}"] input`)
+ if(input)setTimeout(()=>input.focus(),50)
+}
+function stepValid(){
+ if(step===1)return /^[A-Z0-9-]{4,50}$/.test(f.id.value.trim().toUpperCase())
+ if(step===2)return f.model.value.trim().length>=2
+ if(step===3)return (!f.first.value||/^\d{15}$/.test(f.first.value.trim()))&&(!f.second.value||/^\d{15}( \d{15}){0,2}$/.test(f.second.value.trim()))
+ return Number.isSafeInteger(amount())
+}
+$('stepNext').onclick=()=>{
+ if(!stepValid()){message(stepNames[step-1]+' ကို ပြန်စစ်ပါ။',true);return}
+ message('')
+ if(step<4)showStep(step+1)
+ else flush()
+}
+$('stepBack').onclick=()=>showStep(step-1)
+form.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('stepNext').click()}
+})
+showStep(1)

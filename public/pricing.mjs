@@ -1,7 +1,7 @@
 export function customerPrice(amount,mode){
  if(mode==='pdf')return Math.ceil(amount/1000)*1000+20000
- if(mode==='cost')return amount+23000
- if(mode==='direct')return amount
+ if(mode==='cost')return Math.ceil((amount+23000)/1000)*1000
+ if(mode==='direct')return Math.ceil(amount/1000)*1000
  throw Error('Unknown price mode')
 }
 export function fullModel(brand,model){
