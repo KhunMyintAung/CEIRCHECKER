@@ -308,3 +308,18 @@ form.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('stepNext').click()}
 })
 showStep(1)
+
+// Admin Portal tabs + stats
+function showTab(name){
+ document.querySelectorAll('#portalTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name))
+ document.querySelectorAll('.tab-panel').forEach(s=>s.hidden=s.dataset.panel!==name)
+}
+document.querySelectorAll('#portalTabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab))
+function portalStats(){
+ $('statTotal').textContent=records.length
+ $('statPaid').textContent=records.filter(r=>r.paid).length
+ $('statUnpaid').textContent=records.filter(r=>!r.paid).length
+ $('statModels').textContent=new Set(records.map(r=>fullModel(r.brand,r.model).toLowerCase())).size
+}
+const _list=list
+list=function(){_list();portalStats()}

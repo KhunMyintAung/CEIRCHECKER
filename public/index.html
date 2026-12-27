@@ -27,6 +27,22 @@
 <dialog><form id="login"><h2>Admin Login</h2><input type="password" name="password" required placeholder="စကားဝှက်" autocomplete="current-password"><p class="error"></p><div class="bar"><button type="button" id="cancel">ပိတ်ရန်</button><button class="primary">ဝင်ရန်</button></div></form></dialog>
 <dialog id="guide"><form method="dialog"><h2>CEIR Checker</h2><p><strong>Android • Chrome</strong><br>⋮ ကိုနှိပ်ပြီး Add to Home screen → Install ကို ရွေးပါ။</p><p><strong>iPhone • Safari</strong><br>Share → Add to Home Screen ကိုရွေးပြီး Open as Web App ကိုဖွင့်ကာ Add နှိပ်ပါ။</p><button class="primary">ပိတ်ရန်</button></form></dialog>
 <main id="desk" hidden>
+<section class="portal-head">
+<div><small>CEIR CHECKER</small><h2>Admin Portal</h2><p>မှတ်တမ်း၊ ဈေးနှုန်းနဲ့ Visitor များကို စီမံရန်</p></div>
+</section>
+<section class="portal-stats">
+<div class="pstat"><small>မှတ်တမ်း စုစုပေါင်း</small><strong id="statTotal">—</strong></div>
+<div class="pstat"><small>Paid</small><strong id="statPaid">—</strong></div>
+<div class="pstat"><small>Unpaid</small><strong id="statUnpaid">—</strong></div>
+<div class="pstat"><small>Verified Model</small><strong id="statModels">—</strong></div>
+</section>
+<nav class="portal-tabs" id="portalTabs">
+<button type="button" data-tab="records" class="on">မှတ်တမ်းများ</button>
+<button type="button" data-tab="add">အသစ်ထည့်ရန်</button>
+<button type="button" data-tab="visitors">Visitor Log</button>
+<button type="button" data-tab="settings">Settings</button>
+</nav>
+<section class="tab-panel" data-panel="settings" hidden>
 <details id="quickSetup" class="panel">
 <summary>Ask QUICK • CEIR AI နဲ့ အပိုပစ္စည်း</summary>
 <p id="qstate" role="status"></p>
@@ -40,7 +56,9 @@
 </form>
 <button id="disconnect" hidden>ချိတ်ဆက်မှုဖြုတ်ပြီး Key များ ဖျက်ရန်</button>
 </details>
-<div class="bar"><h2>CEIR မှတ်တမ်းများ</h2><button id="upload" class="primary"><img src="/icons/file-up.svg"> Paid PDF တင်ရန်</button><input hidden type="file" id="pdf" accept="application/pdf"></div>
+</section>
+<section class="tab-panel" data-panel="add" hidden>
+<div class="bar"><h2>မှတ်တမ်း အသစ်ထည့်ရန်</h2><button id="upload" class="primary"><img src="/icons/file-up.svg"> Paid PDF တင်ရန်</button><input hidden type="file" id="pdf" accept="application/pdf"></div>
 <div id="msg" role="status">Application ID၊ Model နဲ့ ငွေပမာဏ ပြည့်စုံရင် အလိုအလျောက် သိမ်းပါမယ်။</div>
 <form id="record" class="panel">
 <div class="steps" id="stepBar"></div>
@@ -62,11 +80,16 @@
 <button type="button" id="clear">အသစ်</button>
 </div>
 </form>
+</section>
+<section class="tab-panel" data-panel="records">
 <input type="search" id="filter" placeholder="Application ID / IMEI / Model ရှာရန်">
 <section id="recordDetail" class="panel detail" hidden></section>
 <div class="panel scroll"><table><thead><tr><th>Application ID</th><th>Model</th><th>IMEI</th><th>မူရင်းငွေ</th><th>ဖောက်သည်ဈေး</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
-<details class="panel visitor"><summary>Visitor Log</summary>
+</section>
+<section class="tab-panel" data-panel="visitors" hidden>
+<details class="panel visitor" open><summary>Visitor Log</summary>
 <p id="visitSummary" role="status"></p>
 <div class="panel scroll"><table><thead><tr><th>အချိန်</th><th>IP</th><th>Device</th><th>Browser</th></tr></thead><tbody id="visitRows"></tbody></table></div></details>
+</section>
 </main><script type="module" src="/app.mjs"></script></html>
 
