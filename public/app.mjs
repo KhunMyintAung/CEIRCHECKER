@@ -135,7 +135,7 @@ function list(){
  const tr=el('tr',''),cell=el('td',''),btn=el('button',r.id)
  btn.onclick=async()=>{if(!await finish())return;const rec=records.find(x=>x.id===r.id);show(rec);showDetail(rec);message('');$('recordDetail').scrollIntoView({block:'center',behavior:'smooth'})}
  tr.className='clickable';tr.onclick=()=>btn.onclick()
- cell.append(btn);tr.append(cell,el('td',fullModel(r.brand,r.model)),el('td',r.imei),el('td',money(r.price)),el('td',privateNumber(r.model)?'Model ပြင်ပါ':money(customerPrice(r.price,r.mode))),el('td',r.paid?'Paid':'Unpaid'))
+ cell.append(btn);tr.append(cell,el('td',fullModel(r.brand,r.model)),el('td',r.imei),el('td',money(r.price)),el('td',privateNumber(r.model)?'Model ပြင်ပါ':money(customerPrice(r.price,r.mode))),(()=>{const td=el('td','');const pill=el('span',r.paid?'Paid':'Unpaid','status-pill '+(r.paid?'paid':'unpaid'));td.append(pill);return td})())
  $('rows').append(tr)
  }
 }
@@ -278,13 +278,15 @@ try{if(Math.random()<0.25)$('adBanner').hidden=false}catch{}
 
 // Manual entry wizard: Application ID → Model → IMEI 1/2 → Amount
 let step=1
-const stepNames=['Application ID','Model','IMEI','ငွေပမာဏ']
+const stepNames=['App ID','Model','IMEI','Amount']
 function showStep(n){
  const back=n<step
  step=Math.min(4,Math.max(1,n))
  document.querySelectorAll('#record .step').forEach(s=>{s.hidden=+s.dataset.step!==step;s.classList.toggle('back',back)})
  $('stepBar').replaceChildren(...stepNames.map((name,i)=>{
-  const bar=el('span','',i<step?'on':'');bar.title=name;return bar
+  const wrap=el('div','','step-item'+(i<step?' on':'')+(i+1===step?' current':''))
+  wrap.append(el('span',''),el('small',(i+1)+'. '+name))
+  return wrap
  }))
  $('stepBack').hidden=step===1
  $('stepNext').textContent=step===4?'သိမ်းမယ် ✓':'ရှေ့သို့ →'
