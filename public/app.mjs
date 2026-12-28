@@ -332,3 +332,21 @@ function portalStats(){
 }
 const _list=list
 list=function(){_list();portalStats()}
+
+// Entry modes: step wizard vs Unpaid single form (no steps)
+function entryMode(unpaid){
+ form.classList.toggle('all-steps',unpaid)
+ $('modeStep').classList.toggle('on',!unpaid)
+ $('modeUnpaid').classList.toggle('on',unpaid)
+ $('stepBack').hidden=unpaid||step===1
+ $('stepNext').hidden=unpaid
+ $('saveAll').hidden=!unpaid
+ if(unpaid){f.paid.value='Unpaid';document.querySelectorAll('#record .step').forEach(s=>s.hidden=false)}
+ else showStep(step)
+}
+$('modeStep').onclick=()=>entryMode(false)
+$('modeUnpaid').onclick=()=>entryMode(true)
+$('saveAll').onclick=()=>{
+ if(!draft()){message('Application ID၊ Model၊ ငွေပမာဏနဲ့ IMEI ကို စစ်ပါ။',true);return}
+ f.paid.value='Unpaid';flush()
+}

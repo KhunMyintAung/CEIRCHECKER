@@ -495,3 +495,12 @@ html[data-theme=dark] #desk tbody tr:hover{background:#16281e}
  .portal-tabs button img{width:18px;height:18px}
  #record .step-item small{font-size:10.5px}
 }
+.entry-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e9f2ec;padding:5px;border-radius:14px;margin-bottom:12px}
+.entry-modes button{border:0;background:transparent;padding:11px;border-radius:10px;font-weight:800;color:#40564a;line-height:1.8}
+.entry-modes button.on{background:#fff;color:#0b3d2e;box-shadow:0 4px 14px rgba(11,61,46,.12)}
+#record.all-steps .steps{display:none}
+#record.all-steps .step{display:grid!important;animation:none}
+#record.all-steps .step+.step{margin-top:14px}
+html[data-theme=dark] .entry-modes{background:#16241d}
+html[data-theme=dark] .entry-modes button{color:#9db8aa}
+html[data-theme=dark] .entry-modes button.on{background:#22382f;color:#eafff3}

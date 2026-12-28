@@ -60,6 +60,10 @@
 <section class="tab-panel" data-panel="add" hidden>
 <div class="bar"><h2>မှတ်တမ်း အသစ်ထည့်ရန်</h2><button id="upload" class="primary"><img src="/icons/file-up.svg"> Paid PDF တင်ရန်</button><input hidden type="file" id="pdf" accept="application/pdf" multiple></div>
 <div id="msg" role="status">Application ID၊ Model နဲ့ ငွေပမာဏ ပြည့်စုံရင် အလိုအလျောက် သိမ်းပါမယ်။</div>
+<div class="entry-modes">
+<button type="button" id="modeStep" class="on">အဆင့်ချင်း ဖြည့်မယ်</button>
+<button type="button" id="modeUnpaid">Unpaid Form (Step မလို)</button>
+</div>
 <form id="record" class="panel">
 <div class="steps" id="stepBar"></div>
 <section class="step" data-step="1"><label>Application ID<input name="id" required placeholder="MM-CR-…" autocomplete="off"></label></section>
@@ -77,7 +81,7 @@
 <div class="step-nav">
 <button type="button" id="stepBack" hidden>← နောက်သို့</button>
 <button type="button" id="stepNext" class="primary">ရှေ့သို့ →</button>
-<button type="button" id="clear">အသစ်</button>
+<button type="button" id="saveAll" class="primary" hidden>သိမ်းမယ် ✓</button><button type="button" id="clear">အသစ်</button>
 </div>
 </form>
 </section>
