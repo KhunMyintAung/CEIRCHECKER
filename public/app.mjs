@@ -221,25 +221,32 @@ window.addEventListener('online',()=>{if(dirty)flush();if(!$('home').hidden)load
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)flush()})
 $('upload').onclick=async()=>{if(await finish())$('pdf').click()}
 $('pdf').onchange=async e=>{
- const file=e.target.files[0]
- if(!file)return
- e.target.value='';$('upload').disabled=true;form.inert=true;$('rows').inert=true;message('PDF ဖတ်နေပါသည်…')
- let task
- try{
- if(file.size>8*1024*1024)throw Error('PDF 8 MB အောက်သာ တင်ပါ။')
- const pdf=await import('/pdf.mjs')
- pdf.GlobalWorkerOptions.workerSrc='/pdf.worker.mjs'
- task=pdf.getDocument({data:await file.arrayBuffer(),standardFontDataUrl:location.origin+'/standard_fonts/',isEvalSupported:false})
- const doc=await task.promise
- if(doc.numPages>10)throw Error('PDF စာမျက်နှာများလွန်းပါသည်။')
- const parts=[]
- for(let i=1;i<=doc.numPages;i++){
- const page=await doc.getPage(i)
- for(const item of (await page.getTextContent()).items)if(item.str)parts.push(item.str)
+ const files=[...e.target.files]
+ if(!files.length)return
+ e.target.value='';$('upload').disabled=true;form.inert=true;$('rows').inert=true
+ let done=0;const failed=[]
+ for(const file of files){
+  message(`PDF ဖတ်နေပါသည်… (${done+failed.length+1}/${files.length}) ${file.name}`)
+  let task
+  try{
+   if(file.size>8*1024*1024)throw Error('PDF 8 MB အောက်သာ တင်ပါ။')
+   const pdf=await import('/pdf.mjs')
+   pdf.GlobalWorkerOptions.workerSrc='/pdf.worker.mjs'
+   task=pdf.getDocument({data:await file.arrayBuffer(),standardFontDataUrl:location.origin+'/standard_fonts/',isEvalSupported:false})
+   const doc=await task.promise
+   if(doc.numPages>10)throw Error('PDF စာမျက်နှာများလွန်းပါသည်။')
+   const parts=[]
+   for(let i=1;i<=doc.numPages;i++){
+    const page=await doc.getPage(i)
+    for(const item of (await page.getTextContent()).items)if(item.str)parts.push(item.str)
+   }
+   await save({...parseReport(parts),pdf:true},revision)
+   done++
+  }catch(err){failed.push(file.name+': '+err.message)}
+  finally{if(task)await task.destroy()}
  }
- await save({...parseReport(parts),pdf:true},revision)
- }catch(err){message(err.message,true)}
- finally{form.inert=false;$('rows').inert=false;$('upload').disabled=false;if(task)await task.destroy()}
+ form.inert=false;$('rows').inert=false;$('upload').disabled=false
+ message(`PDF ${done} ခု Auto Save ပြီးပါပြီ။`+(failed.length?' မရတာ: '+failed.join(' · '):''),failed.length>0)
 }
 
 
