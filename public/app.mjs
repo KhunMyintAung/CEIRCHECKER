@@ -123,7 +123,7 @@ f.id.oninput=()=>{
 function showDetail(r){
  const box=$('recordDetail')
  if(!r){box.hidden=true;box.replaceChildren();return}
- const modes={cost:'ကုန်ကျငွေ + 23,000 ကျပ်',direct:'ဖောက်သည်ဈေး အတိအကျ',pdf:'PDF • ထောင်ပြည့်အပေါ်ယူ + 20,000'}
+ const modes={cost:'အဆင့်လိုက် ပေါင်းမယ်',direct:'ဖောက်သည်ဈေး အတိအကျ',pdf:'PDF • အဆင့်လိုက် ပေါင်းမယ်'}
  const rows=[['Application ID',r.id],['Brand / Model',fullModel(r.brand,r.model)],['IMEI',r.imei||'—'],['မူရင်းငွေ',money(r.price)+' ကျပ်'],['တောင်းတဲ့ဈေး (ဖောက်သည်ဈေး)',privateNumber(r.model)?'Model ပြင်ပါ':money(customerPrice(r.price,r.mode))+' ကျပ်'],['ဈေးတွက်နည်း',modes[r.mode]||r.mode],['Status',r.paid?'Paid':'Unpaid']]
  box.replaceChildren(el('h3','မှတ်တမ်း အသေးစိတ်'),...rows.map(([k,v])=>{const d=el('div','','detail-row');d.append(el('span',k),el('strong',v));return d}))
  box.hidden=false

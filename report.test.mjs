@@ -1,10 +1,13 @@
 import {customerPrice,privateNumber} from './public/pricing.mjs'
 test('client price rules',()=>{
- assert.equal(customerPrice(120000,'cost'),143000)
+ assert.equal(customerPrice(100000,'cost'),125000)
+ assert.equal(customerPrice(200000,'cost'),235000)
+ assert.equal(customerPrice(300000,'cost'),345000)
+ assert.equal(customerPrice(1000000,'cost'),1200000)
  assert.equal(customerPrice(1300000,'direct'),1300000)
- assert.equal(customerPrice(124600,'pdf'),145000)
- assert.equal(customerPrice(125000,'pdf'),145000)
- assert.equal(customerPrice(125843,'pdf'),146000)
+ assert.equal(customerPrice(124600,'pdf'),150000)
+ assert.equal(customerPrice(125000,'pdf'),150000)
+ assert.equal(customerPrice(125843,'pdf'),151000)
  assert.equal(privateNumber('111111111111111'),true)
 })
 import test from 'node:test'

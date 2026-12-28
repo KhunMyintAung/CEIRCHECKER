@@ -1,6 +1,9 @@
+export function markup(amount){
+ if(amount>=1000000)return 200000
+ return 15000+Math.floor(amount/100000)*10000
+}
 export function customerPrice(amount,mode){
- if(mode==='pdf')return Math.ceil(amount/1000)*1000+20000
- if(mode==='cost')return Math.ceil((amount+23000)/1000)*1000
+ if(mode==='pdf'||mode==='cost')return Math.ceil((amount+markup(amount))/1000)*1000
  if(mode==='direct')return Math.ceil(amount/1000)*1000
  throw Error('Unknown price mode')
 }
