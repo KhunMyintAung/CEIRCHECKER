@@ -350,3 +350,44 @@ $('saveAll').onclick=()=>{
  if(!draft()){message('Application ID၊ Model၊ ငွေပမာဏနဲ့ IMEI ကို စစ်ပါ။',true);return}
  f.paid.value='Unpaid';flush()
 }
+
+// Unpaid CSV import — auto save each row
+function parseCsv(text){
+ const rows=[]
+ for(const line of text.split(/\r?\n/)){
+  if(!line.trim())continue
+  const cells=[];let cur='',quoted=false
+  for(let i=0;i<line.length;i++){
+   const c=line[i]
+   if(c==='"'){if(quoted&&line[i+1]==='"'){cur+='"';i++}else quoted=!quoted}
+   else if(c===','&&!quoted){cells.push(cur.trim());cur=''}
+   else cur+=c
+  }
+  cells.push(cur.trim());rows.push(cells)
+ }
+ return rows
+}
+$('uploadCsv').onclick=async()=>{if(await finish())$('csv').click()}
+$('csv').onchange=async e=>{
+ const files=[...e.target.files]
+ if(!files.length)return
+ e.target.value='';$('uploadCsv').disabled=true
+ let done=0;const failed=[]
+ for(const file of files){
+  try{
+   const rows=parseCsv(await file.text())
+   const head=rows[0].map(h=>h.toLowerCase())
+   const col=name=>head.findIndex(h=>h.includes(name))
+   const iId=col('application'),iModel=col('model'),i1=col('imei 1'),i2=col('imei 2'),iPrice=col('price'),iPaid=col('tax payment')
+   if(iId<0||iModel<0||iPrice<0)throw Error('CSV header မမှန်ပါ')
+   for(const r of rows.slice(1)){
+    const model=r[iModel],price=Number(String(r[iPrice]).replace(/[^0-9]/g,''))
+    const paid=iPaid>=0&&/paid/i.test(r[iPaid])&&!/unpaid/i.test(r[iPaid])
+    await save({id:r[iId].toUpperCase(),brand:model.split(' ')[0],model,imei:[r[i1],r[i2]].filter(Boolean).join(' '),price,mode:'cost',paid},revision)
+    done++
+   }
+  }catch(err){failed.push(file.name+': '+err.message)}
+ }
+ $('uploadCsv').disabled=false
+ message(`CSV မှတ်တမ်း ${done} ခု Auto Save ပြီးပါပြီ။`+(failed.length?' မရတာ: '+failed.join(' · '):''),failed.length>0)
+}
