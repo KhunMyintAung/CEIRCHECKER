@@ -381,7 +381,7 @@ $('csv').onchange=async e=>{
    const iId=col('application'),iModel=col('model'),i1=col('imei 1'),i2=col('imei 2'),iPrice=col('price'),iPaid=col('tax payment')
    if(iId<0||iModel<0||iPrice<0)throw Error('CSV header မမှန်ပါ')
    for(const r of rows.slice(1)){
-    const model=r[iModel],price=Number(String(r[iPrice]).replace(/[^0-9]/g,''))
+    const model=r[iModel]||'Unknown Model',price=Number(String(r[iPrice]).replace(/[^0-9]/g,''))
     const paid=iPaid>=0&&/paid/i.test(r[iPaid])&&!/unpaid/i.test(r[iPaid])
     await save({id:r[iId].toUpperCase(),brand:model.split(' ')[0],model,imei:[r[i1],r[i2]].filter(Boolean).join(' '),price,mode:'cost',paid},revision)
     done++
