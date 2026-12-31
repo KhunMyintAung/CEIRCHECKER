@@ -88,7 +88,7 @@ if(!db.prepare('PRAGMA table_info(records)').all().some(c=>c.name==='mode')){
 }
 function publicPrices(){
  const latest=new Map()
- for(const r of db.prepare('SELECT brand,model,price,mode FROM records ORDER BY date DESC,rowid DESC').all()){
+ for(const r of db.prepare('SELECT brand,model,price,mode FROM records WHERE model NOT LIKE '%Unknown%' ORDER BY date DESC,rowid DESC').all()){
  const model=fullModel(r.brand,r.model), key=model.toLowerCase()
  if(!latest.has(key)&&!privateNumber(model))latest.set(key,{brand:model.split(' ')[0],model,price:customerPrice(r.price,r.mode),confirmed:true})
  }
