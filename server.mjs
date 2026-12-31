@@ -161,9 +161,11 @@ createServer(async(req,res)=>{
  if(path==='/imei'){
   const imei=String(data.imei||'').replace(/\D/g,'')
   if(!/^\d{15}$/.test(imei))return send({model:''})
-  const own=db.prepare('SELECT brand,model FROM records WHERE imei LIKE ?').get('%'+imei+'%')
-  if(own)return send({model:fullModel(own.brand,own.model),source:'record'})
-  return send({model:await lookupTac(imei.slice(0,8)),source:'ai'})
+  const own=db.prepare('SELECT id,brand,model FROM records WHERE imei LIKE ?').get('%'+imei+'%')
+  if(own&&!/unknown/i.test(own.model))return send({model:fullModel(own.brand,own.model),source:'record'})
+  const model=await lookupTac(imei.slice(0,8))
+  if(model&&own)db.prepare('UPDATE records SET brand=?,model=? WHERE id=?').run(model.split(' ')[0],model,own.id)
+  return send({model,source:'ai'})
  }
  if(path==='/visit'){
   const ua=String(req.headers['user-agent']||'').slice(0,300)
