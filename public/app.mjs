@@ -64,7 +64,24 @@ function render(){
 let frame
 $('clearSearch').onclick=()=>{$('query').value='';render();$('query').focus()}
 let searchTimer
-$('query').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)},120)}
+let imeiTimer
+$('query').oninput=()=>{
+ clearTimeout(searchTimer);clearTimeout(imeiTimer)
+ const digits=$('query').value.replace(/\D/g,'')
+ if(/^\d{15}$/.test(digits)){
+  imeiTimer=setTimeout(async()=>{
+   $('empty').hidden=false;$('empty').textContent='IMEI မှ Model ရှာနေပါသည်…'
+   try{
+    const res=await fetch('/imei',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({imei:digits})})
+    const data=await res.json()
+    if(data.model){$('query').value=data.model;render();return}
+   }catch{}
+   $('empty').textContent='IMEI မှ Model မတွေ့ပါ။ Model အမည် ရိုက်ရှာပါ။'
+  },400)
+  return
+ }
+ searchTimer=setTimeout(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(render)},120)
+}
 async function load(){
  const key='ceir-public-prices-v1'
  try{

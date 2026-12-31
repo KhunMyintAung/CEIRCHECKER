@@ -53,6 +53,27 @@ async function lookupModelName(code){
   }
  }catch{}
 }
+async function lookupTac(tac){
+ const key='tac:'+tac
+ if(modelCache.has(key))return modelCache.get(key)
+ try{
+  const config=aiStore.get()
+  if(!config?.key||!config?.model)return ''
+  const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',
+   headers:{Authorization:'Bearer '+config.key,'Content-Type':'application/json'},
+   body:JSON.stringify({model:config.model,temperature:0,max_tokens:40,messages:[
+    {role:'system',content:'You identify phone models from IMEI TAC codes (first 8 digits of IMEI). Reply with ONLY the retail phone name (brand + model), e.g. "Oppo A3x". If unknown, reply UNKNOWN.'},
+    {role:'user',content:'IMEI TAC code: '+tac}]})})
+  const data=await res.json()
+  const name=String(data.choices?.[0]?.message?.content||'').trim().slice(0,80)
+  if(name&&name!=='UNKNOWN'&&/[a-z]/i.test(name)){
+   modelCache.set(key,name)
+   db.prepare('INSERT OR REPLACE INTO model_names VALUES(?,?)').run(key,name)
+   return name
+  }
+ }catch{}
+ return ''
+}
 function osOf(ua){
  const a=ua.match(/Android ([\d.]+)/i);if(a)return 'Android '+a[1]
  const i=ua.match(/OS ([\d_]+) like Mac/i);if(i)return 'iOS '+i[1].replaceAll('_','.')
@@ -137,6 +158,13 @@ createServer(async(req,res)=>{
  const data=JSON.parse(body)
  const token=req.headers.cookie?.match(/(?:^|; )session=(\w+)/)?.[1]
  if(path==='/ask')return quick(path,data,remote?req.headers['cf-connecting-ip']:req.socket.remoteAddress,send)
+ if(path==='/imei'){
+  const imei=String(data.imei||'').replace(/\D/g,'')
+  if(!/^\d{15}$/.test(imei))return send({model:''})
+  const own=db.prepare('SELECT brand,model FROM records WHERE imei LIKE ?').get('%'+imei+'%')
+  if(own)return send({model:fullModel(own.brand,own.model),source:'record'})
+  return send({model:await lookupTac(imei.slice(0,8)),source:'ai'})
+ }
  if(path==='/visit'){
   const ua=String(req.headers['user-agent']||'').slice(0,300)
   const clean=v=>String(v||'').slice(0,80)
